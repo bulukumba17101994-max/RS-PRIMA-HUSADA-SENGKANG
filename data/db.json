@@ -1,0 +1,16 @@
+{
+  "inventaris": [],
+  "pemeliharaan": [],
+  "perbaikan": [],
+  "beritaAcara": [],
+  "permintaanBarang": [],
+  "deletedIds": {},
+  "lastUpdated": 1797044375000,
+  "config": {
+    "googleSheetsWebhookUrl": "",
+    "designatedEmail": "bulukumba17101994@gmail.com",
+    "autoSyncEnabled": true,
+    "lastSheetSyncTime": "",
+    "sheetSyncLogs": []
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "SIM-ALKES RS PRIMA HUSADA SENGKANG",
+  "description": "Sistem Informasi Manajemen Elektromedis, Inventaris Alkes, Pemeliharaan \u0026 Pemantauan (PPM), serta Formulir Perbaikan RS PRIMA HUSADA SENGKANG dengan Sinkronisasi Multi-Device dan Berita Acara Penarikan.",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
