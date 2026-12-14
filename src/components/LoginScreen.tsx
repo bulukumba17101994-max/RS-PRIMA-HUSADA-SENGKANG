@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
-import { Shield, Lock, User, Activity, CheckCircle2, AlertTriangle, Cpu, Sun, Moon } from 'lucide-react';
+import { Shield, Lock, User, Activity, CheckCircle2, AlertTriangle, Sun, Moon, ArrowRight } from 'lucide-react';
 import { DAFTAR_TEKNISI, Teknisi } from '../types';
 import { unlockAudio } from '../utils/soundAlerts';
 import { requestNotificationPermission } from '../utils/notificationService';
+import { TypewriterText } from './TypewriterText';
 
 interface LoginScreenProps {
   onLoginSuccess: (teknisi: Teknisi) => void;
@@ -12,7 +13,7 @@ interface LoginScreenProps {
 
 export const LoginScreen: React.FC<LoginScreenProps> = ({
   onLoginSuccess,
-  theme = 'dark',
+  theme = 'light',
   toggleTheme,
 }) => {
   const [username, setUsername] = useState('');
@@ -48,11 +49,20 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
     <div
       id="login-screen-wrapper"
       className={`min-h-screen w-full flex items-center justify-center p-4 sm:p-6 transition-colors relative ${
-        isLight
-          ? 'bg-gradient-to-br from-slate-100 via-slate-50 to-red-50 text-slate-800'
-          : 'bg-gradient-to-br from-zinc-950 via-zinc-900 to-red-950/80 text-zinc-100'
+        isLight ? 'text-black' : 'text-zinc-100'
       }`}
+      style={{
+        backgroundColor: isLight ? '#FBFBF8' : '#101010',
+        backgroundImage: isLight
+          ? 'linear-gradient(to right, rgba(0,0,0,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(0,0,0,0.06) 1px, transparent 1px)'
+          : 'linear-gradient(to right, rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.05) 1px, transparent 1px)',
+        backgroundSize: '28px 28px',
+      }}
     >
+      {/* Decorative Neo-Brutalist Corner Blocks */}
+      <div className="pointer-events-none fixed top-0 right-0 h-28 w-28 bg-[#FFE135] border-l-[3px] border-b-[3px] border-black hidden md:block" />
+      <div className="pointer-events-none fixed bottom-0 left-0 h-20 w-20 bg-[#4DEEEA] border-r-[3px] border-t-[3px] border-black hidden md:block" />
+
       {/* Theme Toggle Button in Corner */}
       {toggleTheme && (
         <div className="absolute top-4 right-4 z-20">
@@ -61,67 +71,71 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
             type="button"
             onClick={toggleTheme}
             title={isLight ? 'Ganti ke Mode Gelap' : 'Ganti ke Mode Terang'}
-            className={`flex items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-bold transition-all shadow-md cursor-pointer ${
+            className={`flex items-center gap-2 rounded-sm border-2 border-black px-3.5 py-2 font-mono text-xs font-extrabold uppercase shadow-[3px_3px_0_#000] transition-all cursor-pointer ${
               isLight
-                ? 'border-slate-300 bg-white/90 text-slate-700 hover:bg-slate-100 shadow-slate-300/40'
-                : 'border-zinc-700 bg-zinc-850/90 text-zinc-200 hover:border-zinc-500 shadow-black/40'
+                ? 'bg-white text-black hover:bg-[#FFE135]'
+                : 'bg-zinc-900 text-[#FFE135] border-[#FFE135] hover:bg-zinc-800'
             }`}
           >
             {isLight ? (
               <>
-                <Moon className="h-4 w-4 text-indigo-600 fill-indigo-100" />
-                <span>Mode Gelap</span>
+                <Moon className="h-4 w-4 text-black" />
+                <span>MODE GELAP</span>
               </>
             ) : (
               <>
-                <Sun className="h-4 w-4 text-amber-400 fill-amber-400/20" />
-                <span>Mode Terang</span>
+                <Sun className="h-4 w-4 text-[#FFE135]" />
+                <span>MODE TERANG</span>
               </>
             )}
           </button>
         </div>
       )}
 
-      {/* Background Glow Ambience */}
-      <div className="pointer-events-none fixed inset-0 overflow-hidden">
-        <div
-          className={`absolute -top-40 -left-40 h-96 w-96 rounded-full blur-3xl ${
-            isLight ? 'bg-red-400/10' : 'bg-red-900/20'
-          }`}
-        />
-        <div
-          className={`absolute -bottom-40 -right-40 h-96 w-96 rounded-full blur-3xl ${
-            isLight ? 'bg-red-500/10' : 'bg-red-800/20'
-          }`}
-        />
-      </div>
-
-      <div className="relative w-full max-w-md">
-        {/* Main Card */}
+      <div className="relative w-full max-w-md z-10">
+        {/* Main Neo-Brutalist Card */}
         <div
           id="login-card"
-          className={`overflow-hidden rounded-3xl border shadow-2xl backdrop-blur-xl transition-all ${
+          className={`overflow-hidden rounded-sm border-[3px] transition-all ${
             isLight
-              ? 'border-slate-200 bg-white/95 shadow-slate-300/60'
-              : 'border-red-900/60 bg-zinc-900/90 shadow-red-950/40'
+              ? 'border-black bg-white shadow-[8px_8px_0_#000]'
+              : 'border-[#FFE135] bg-zinc-900 shadow-[8px_8px_0_#000]'
           }`}
         >
-          {/* Header Banner with Blood Red Accent */}
-          <div className="relative bg-gradient-to-r from-red-800 via-red-700 to-red-900 p-6 text-center text-white border-b border-red-600/50">
-            <div className="mx-auto mb-3 flex h-16 w-16 items-center justify-center rounded-2xl bg-white/10 p-3 shadow-inner ring-2 ring-white/30 backdrop-blur-md">
-              <Activity className="h-10 w-10 text-white animate-pulse" />
+          {/* Neo-Brutalist Electric Yellow Header Banner */}
+          <div className="relative bg-[#FFE135] p-6 text-center text-black border-b-[3px] border-black">
+            <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-sm bg-[#0A0A0A] border-2 border-black shadow-[4px_4px_0_#000]">
+              <Activity className="h-8 w-8 text-[#FFE135]" />
             </div>
 
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-black/40 px-3 py-0.5 text-[11px] font-semibold text-red-200 uppercase tracking-widest border border-white/10 mb-1.5">
-              <Cpu className="h-3 w-3 text-red-400" />
+            <div className="nb-black-highlight inline-flex items-center gap-1.5 rounded-sm bg-black px-3 py-1 font-mono text-[10px] font-black text-[#FFE135] uppercase tracking-widest border border-black mb-2">
+              <span className="h-2 w-2 bg-[#FFE135] inline-block" />
               IPSRS ELEKTROMEDIS & PELAYANAN
             </div>
 
-            <h1 className="text-xl sm:text-2xl font-black tracking-tight text-white drop-shadow">
-              SIM-ALKES RS PRIMA HUSADA SENGKANG
+            <h1 className="text-lg sm:text-xl font-black uppercase tracking-tight text-black min-h-[1.75rem]">
+              <TypewriterText
+                text="SIM-ALKES RS PRIMA HUSADA SENGKANG"
+                speedMs={34}
+                cursorClassName="bg-black"
+                keepCursorOnComplete={false}
+              />
             </h1>
-            <p className="text-xs text-red-100/90 font-medium mt-1">
-              Sengkang, Sulawesi Selatan
+            <p className="font-mono text-[11px] text-black font-bold mt-1.5 min-h-[1.15rem]">
+              <TypewriterText
+                phrases={[
+                  'Sengkang, Sulawesi Selatan',
+                  'Sistem Informasi Manajemen Elektromedis',
+                  'Inventaris, PPM & Kalibrasi Terpadu',
+                ]}
+                speedMs={38}
+                deleteSpeedMs={20}
+                pauseMs={2200}
+                delayMs={900}
+                loop={true}
+                keepCursorOnComplete={true}
+                cursorClassName="bg-black"
+              />
             </p>
           </div>
 
@@ -130,9 +144,9 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
             {errorMsg && (
               <div
                 id="login-error-alert"
-                className="mb-4 flex items-center gap-2 rounded-xl border border-red-500/60 bg-red-50 dark:bg-red-950/70 p-3 text-xs text-red-700 dark:text-red-200"
+                className="mb-4 flex items-center gap-2 rounded-sm border-2 border-black bg-[#FF5CA8] p-3 text-xs font-bold text-black shadow-[3px_3px_0_#000]"
               >
-                <AlertTriangle className="h-4 w-4 shrink-0 text-red-600 dark:text-red-400" />
+                <AlertTriangle className="h-4 w-4 shrink-0 text-black" />
                 <span>{errorMsg}</span>
               </div>
             )}
@@ -142,14 +156,14 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
               <div>
                 <label
                   htmlFor="input-username"
-                  className={`block text-xs font-bold uppercase tracking-wider mb-1.5 ${
-                    isLight ? 'text-black' : 'text-zinc-300'
+                  className={`block font-mono text-xs font-extrabold uppercase tracking-wider mb-1.5 ${
+                    isLight ? 'text-black' : 'text-white'
                   }`}
                 >
                   Username
                 </label>
                 <div className="relative">
-                  <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400 dark:text-zinc-400">
+                  <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-black dark:text-zinc-300">
                     <User className="h-4 w-4" />
                   </div>
                   <input
@@ -160,10 +174,10 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                     value={username}
                     onChange={(e) => setUsername(e.target.value)}
                     placeholder="Masukkan username"
-                    className={`w-full rounded-xl border py-2.5 pl-10 pr-3 text-sm focus:border-red-500 focus:outline-none focus:ring-2 focus:ring-red-500/20 ${
+                    className={`w-full rounded-sm border-2 py-2.5 pl-10 pr-3 text-sm font-bold focus:outline-none ${
                       isLight
-                        ? 'border-slate-300 bg-white text-black font-semibold placeholder-slate-400'
-                        : 'border-zinc-700 bg-zinc-950/90 text-white placeholder-zinc-500'
+                        ? 'border-black bg-white text-black placeholder-zinc-500 shadow-[3px_3px_0_#000]'
+                        : 'border-white/40 bg-zinc-950 text-white placeholder-zinc-500 focus:border-[#FFE135]'
                     }`}
                   />
                 </div>
@@ -172,14 +186,14 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
               <div>
                 <label
                   htmlFor="input-password"
-                  className={`block text-xs font-bold uppercase tracking-wider mb-1.5 ${
-                    isLight ? 'text-black' : 'text-zinc-300'
+                  className={`block font-mono text-xs font-extrabold uppercase tracking-wider mb-1.5 ${
+                    isLight ? 'text-black' : 'text-white'
                   }`}
                 >
                   Password
                 </label>
                 <div className="relative">
-                  <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400 dark:text-zinc-400">
+                  <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-black dark:text-zinc-300">
                     <Lock className="h-4 w-4" />
                   </div>
                   <input
@@ -189,10 +203,10 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="Masukkan password"
-                    className={`w-full rounded-xl border py-2.5 pl-10 pr-3 text-sm focus:border-red-500 focus:outline-none focus:ring-2 focus:ring-red-500/20 ${
+                    className={`w-full rounded-sm border-2 py-2.5 pl-10 pr-3 text-sm font-bold focus:outline-none ${
                       isLight
-                        ? 'border-slate-300 bg-white text-black font-semibold placeholder-slate-400'
-                        : 'border-zinc-700 bg-zinc-950/90 text-white placeholder-zinc-500'
+                        ? 'border-black bg-white text-black placeholder-zinc-500 shadow-[3px_3px_0_#000]'
+                        : 'border-white/40 bg-zinc-950 text-white placeholder-zinc-500 focus:border-[#FFE135]'
                     }`}
                   />
                 </div>
@@ -202,17 +216,18 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                 id="btn-submit-login"
                 type="submit"
                 disabled={isLoading}
-                className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-red-700 via-red-600 to-red-800 py-3 text-sm font-bold text-white shadow-lg shadow-red-900/50 transition-all hover:from-red-600 hover:to-red-700 focus:outline-none focus:ring-2 focus:ring-red-500/40 disabled:opacity-50 active:scale-[0.98] cursor-pointer"
+                className="nb-btn-yellow mt-2 flex w-full items-center justify-center gap-2 py-3 text-sm uppercase tracking-wide disabled:opacity-50 cursor-pointer"
               >
                 {isLoading ? (
                   <>
-                    <Activity className="h-4 w-4 animate-spin text-white" />
-                    <span>Memverifikasi Akses...</span>
+                    <Activity className="h-4 w-4 animate-spin text-black" />
+                    <span>MEMVERIFIKASI AKSES...</span>
                   </>
                 ) : (
                   <>
-                    <Shield className="h-4 w-4" />
-                    <span>Masuk ke Sistem</span>
+                    <Shield className="h-4 w-4 text-black" />
+                    <span>MASUK KE SISTEM</span>
+                    <ArrowRight className="h-4 w-4 text-black" />
                   </>
                 )}
               </button>
@@ -220,12 +235,12 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
 
             {/* Hospital Security Badge */}
             <div
-              className={`mt-6 flex items-center justify-center gap-2 border-t pt-4 text-[11px] font-semibold ${
-                isLight ? 'border-slate-200 text-black' : 'border-zinc-800/80 text-zinc-500'
+              className={`mt-6 flex items-center justify-center gap-2 border-t-2 pt-4 font-mono text-[10px] font-bold uppercase ${
+                isLight ? 'border-black text-black' : 'border-white/20 text-zinc-400'
               }`}
             >
-              <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-500" />
-              <span>Sistem Terenkripsi & Terintegrasi RS PRIMA HUSADA SENGKANG</span>
+              <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 dark:text-[#4DEEEA]" />
+              <span>TERENKRIPSI · RS PRIMA HUSADA SENGKANG</span>
             </div>
           </div>
         </div>

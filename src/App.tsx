@@ -72,14 +72,11 @@ import { renameRoomCustomColor, deleteRoomCustomColor } from './utils/roomColors
 import { STORAGE_KEYS } from './utils/appStorage';
 
 export const App: React.FC = () => {
-  // Theme Mode State (Light / Dark)
+  // Theme Mode State (Light / Dark) — default Light to match Neo-Brutalist Control Panel
   const [theme, setTheme] = useState<'light' | 'dark'>(() => {
     const saved = localStorage.getItem(STORAGE_KEYS.THEME);
     if (saved === 'light' || saved === 'dark') return saved;
-    if (typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
-      return 'light';
-    }
-    return 'dark';
+    return 'light';
   });
 
   useEffect(() => {
@@ -1335,7 +1332,7 @@ export const App: React.FC = () => {
   // If not authenticated, show Login Screen
   if (!currentTeknisi) {
     return (
-      <div className={`min-h-screen ${theme === 'light' ? 'bg-slate-50 text-black' : 'bg-black text-white'} selection:bg-red-600 selection:text-white`}>
+      <div className={`min-h-screen ${theme === 'light' ? 'bg-[#FBFBF8] text-black' : 'bg-[#101010] text-white'} selection:bg-[#FFE135] selection:text-black`}>
         <LoginScreen onLoginSuccess={handleLogin} theme={theme} toggleTheme={toggleTheme} />
       </div>
     );
@@ -1344,8 +1341,8 @@ export const App: React.FC = () => {
   return (
     <div
       id="sim-alkes-app"
-      className={`min-h-screen flex flex-col lg:flex-row gap-4 p-3 sm:p-4 font-sans selection:bg-orange-600 selection:text-white transition-colors ${
-        theme === 'light' ? 'bg-[#f3f4f6] text-slate-900' : 'text-zinc-100'
+      className={`min-h-screen flex flex-col lg:flex-row gap-4 p-3 sm:p-4 font-sans selection:bg-[#FFE135] selection:text-black transition-colors ${
+        theme === 'light' ? 'bg-[#FBFBF8] text-black' : 'text-zinc-100'
       }`}
     >
       {/* Left Floating V32 Sidebar Navigation */}
@@ -1393,15 +1390,15 @@ export const App: React.FC = () => {
 
         {/* Real-time Push & Sound Activation Bar */}
         {showPermissionBanner && notifPermission !== 'granted' && (
-          <div className="v32-glass-card rounded-2xl border border-orange-500/35 px-4 py-3 text-xs">
+          <div className="v32-glass-card rounded-sm px-4 py-3 text-xs">
             <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
               <div className="flex items-center gap-2.5 text-center sm:text-left">
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-orange-500/15 border border-orange-500/30 text-orange-400">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-sm bg-[#FFE135] border-2 border-black text-black">
                   <Bell className="h-4 w-4" />
                 </span>
                 <div>
-                  <span className="font-bold">Aktifkan Notifikasi & Alarm Real-Time (HP & PC):</span>{' '}
-                  <span className={theme === 'light' ? 'text-slate-600' : 'text-zinc-300'}>
+                  <span className="font-extrabold uppercase tracking-wide">Aktifkan Notifikasi & Alarm Real-Time (HP & PC):</span>{' '}
+                  <span className={theme === 'light' ? 'text-zinc-800' : 'text-zinc-300'}>
                     Dapatkan bunyi alarm & popup saat ada laporan kerusakan alkes baru, meskipun aplikasi berjalan di latar belakang.
                   </span>
                 </div>
@@ -1410,17 +1407,17 @@ export const App: React.FC = () => {
                 <button
                   id="btn-enable-system-notifications"
                   onClick={handleEnableNotifications}
-                  className="v32-accent-btn keep-white flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-orange-600 to-amber-600 px-3.5 py-1.5 text-xs font-bold text-white shadow-md hover:from-orange-500 hover:to-amber-500 transition-all cursor-pointer"
+                  className="nb-btn-yellow flex items-center gap-1.5 px-3.5 py-1.5 text-xs uppercase tracking-wide cursor-pointer"
                 >
                   <Bell className="h-3.5 w-3.5" />
                   <span>Aktifkan Sekarang</span>
                 </button>
                 <button
                   onClick={() => setShowPermissionBanner(false)}
-                  className={`rounded-xl border px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+                  className={`rounded-sm border-2 px-3 py-1.5 text-xs font-bold transition-colors cursor-pointer ${
                     theme === 'light'
-                      ? 'border-slate-200 bg-slate-100 text-slate-600 hover:bg-slate-200'
-                      : 'border-white/10 bg-white/[0.04] text-zinc-400 hover:text-white'
+                      ? 'border-black bg-white text-black hover:bg-zinc-100 shadow-[2px_2px_0_#000]'
+                      : 'border-white/30 bg-zinc-900 text-zinc-200 hover:bg-zinc-800'
                   }`}
                 >
                   Nanti
@@ -1430,21 +1427,21 @@ export const App: React.FC = () => {
           </div>
         )}
 
-        {/* Compact Live Sync & Audio Control Strip */}
-        <div className="v32-glass-card rounded-2xl px-4 py-2 text-[11px]">
+        {/* Neo-Brutalist Black Ticker Strip: Live Sync & Audio Control */}
+        <div className="nb-black-strip px-4 py-2 text-[11px]">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2">
-              <Radio className="h-3.5 w-3.5 text-emerald-500 shrink-0" />
-              <span className="font-mono font-bold text-emerald-600 dark:text-emerald-400">
-                LIVE SYNC: Multi-Device Real-Time
+            <div className="flex flex-wrap items-center gap-2.5">
+              <span className="inline-flex items-center gap-1.5 font-mono font-extrabold uppercase tracking-wider text-[#4DEEEA]">
+                <Radio className="h-3.5 w-3.5 text-[#4DEEEA] shrink-0" />
+                LIVE SYNC: MULTI-DEVICE
               </span>
-              <span className={theme === 'light' ? 'text-slate-400' : 'text-zinc-600'}>•</span>
-              <span
-                className={`hidden sm:inline font-mono tabular-nums ${
-                  theme === 'light' ? 'text-slate-600 font-medium' : 'text-zinc-400'
-                }`}
-              >
-                Update Terakhir: {lastSyncTime.toLocaleTimeString('id-ID')}
+              <span className="text-[#FFE135] font-bold">*</span>
+              <span className="hidden sm:inline font-mono font-semibold uppercase tracking-wide text-zinc-200 tabular-nums">
+                UPDATE TERAKHIR: {lastSyncTime.toLocaleTimeString('id-ID')}
+              </span>
+              <span className="hidden md:inline text-[#FF5CA8] font-bold">*</span>
+              <span className="hidden md:inline font-mono font-bold uppercase tracking-wide text-[#FFE135]">
+                STATUS SISTEM: SIAP OPERASIONAL
               </span>
             </div>
 
@@ -1455,18 +1452,16 @@ export const App: React.FC = () => {
                   setIsAudioEnabled(!isAudioEnabled);
                 }}
                 title="Aktif/Nonaktifkan Suara Alarm"
-                className={`flex items-center gap-1 px-2.5 py-1 rounded-xl border font-semibold transition-colors cursor-pointer ${
+                className={`flex items-center gap-1 px-2.5 py-1 rounded-sm border-2 font-mono text-[11px] font-bold uppercase transition-colors cursor-pointer ${
                   isAudioEnabled
-                    ? theme === 'light'
-                      ? 'border-emerald-300 bg-emerald-50 text-emerald-700'
-                      : 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300'
-                    : theme === 'light'
-                    ? 'border-slate-200 bg-slate-100 text-slate-500'
-                    : 'border-white/10 bg-white/[0.04] text-zinc-500'
+                    ? 'nb-strip-btn-black border-[#4DEEEA] bg-[#4DEEEA] text-black'
+                    : 'border-white/40 bg-zinc-900 text-zinc-300'
                 }`}
               >
-                {isAudioEnabled ? <Volume2 className="h-3 w-3" /> : <VolumeX className="h-3 w-3" />}
-                <span>{isAudioEnabled ? 'Suara ON' : 'Mute'}</span>
+                {isAudioEnabled ? <Volume2 className="h-3 w-3 text-black" /> : <VolumeX className="h-3 w-3" />}
+                <span className={isAudioEnabled ? 'text-black' : 'text-zinc-300'}>
+                  {isAudioEnabled ? 'SUARA ON' : 'MUTE'}
+                </span>
               </button>
 
               <button
@@ -1484,13 +1479,9 @@ export const App: React.FC = () => {
                     message: 'Suara buzzer medis dan popup notifikasi telah diuji coba berhasil.',
                   });
                 }}
-                className={`flex items-center gap-1 px-2.5 py-1 rounded-xl border font-semibold transition-colors cursor-pointer ${
-                  theme === 'light'
-                    ? 'border-orange-200 bg-orange-50 text-orange-700 hover:bg-orange-100'
-                    : 'border-orange-500/25 bg-orange-500/10 text-orange-300 hover:bg-orange-500/20'
-                }`}
+                className="nb-strip-btn-black flex items-center gap-1 px-2.5 py-1 rounded-sm border-2 border-[#FFE135] bg-[#FFE135] font-mono text-[11px] font-extrabold uppercase text-black hover:bg-[#ffea61] transition-colors cursor-pointer"
               >
-                <span>Tes Alarm</span>
+                <span className="text-black">TES ALARM</span>
               </button>
             </div>
           </div>
@@ -1651,16 +1642,16 @@ export const App: React.FC = () => {
 
         {/* Minimal Footer */}
         <footer
-          className={`mt-auto pt-3 pb-2 border-t text-xs flex flex-col sm:flex-row items-center justify-between gap-2 ${
+          className={`mt-auto pt-3 pb-2 border-t-2 text-xs flex flex-col sm:flex-row items-center justify-between gap-2 ${
             theme === 'light'
-              ? 'border-slate-200 text-slate-600'
-              : 'border-white/10 text-zinc-500'
+              ? 'border-black text-black'
+              : 'border-white/20 text-zinc-400'
           }`}
         >
-          <p className="font-semibold">
+          <p className="font-extrabold uppercase tracking-wide">
             SIM-ALKES RS PRIMA HUSADA SENGKANG · Standar Elektromedis & Kemenkes RI
           </p>
-          <p className="text-[11px] font-mono">
+          <p className="text-[11px] font-mono uppercase">
             Unit Pemeliharaan Sarana, Prasarana & Alat Kesehatan (IPSRS/Elektromedis)
           </p>
         </footer>
@@ -1672,11 +1663,11 @@ export const App: React.FC = () => {
           id="btn-floating-ai-chat"
           type="button"
           onClick={() => setActiveTab('aiChat')}
-          className="v32-accent-btn keep-white fixed bottom-6 right-6 z-30 flex items-center gap-2 rounded-full bg-gradient-to-r from-orange-600 to-amber-600 px-4 py-3 text-xs font-bold text-white shadow-2xl shadow-orange-950/60 ring-1 ring-orange-400/40 hover:scale-105 hover:from-orange-500 hover:to-amber-500 transition-all cursor-pointer"
+          className="nb-btn-yellow fixed bottom-6 right-6 z-30 flex items-center gap-2 px-4 py-3 text-xs uppercase tracking-wide transition-all cursor-pointer"
           title="Tanya AI Elektromedis & SIM-ALKES"
         >
-          <Sparkles className="h-4 w-4 text-amber-200" />
-          <span className="hidden sm:inline">AI Elektromedis</span>
+          <Sparkles className="h-4 w-4 text-black" />
+          <span className="hidden sm:inline">AI Elektromedis →</span>
         </button>
       )}
 

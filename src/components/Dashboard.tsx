@@ -27,6 +27,7 @@ import {
   Tooltip as RechartsTooltip,
   BarChart,
   Bar,
+  Cell,
   XAxis,
   YAxis,
   CartesianGrid,
@@ -44,6 +45,7 @@ import {
 import { EkgMonitor } from './EkgMonitor';
 import { generateLaporanBulananPdf, generatePermintaanBarangPdf } from '../utils/pdfGenerator';
 import { useRoomColors } from '../utils/roomColors';
+import { TypewriterText } from './TypewriterText';
 
 interface DashboardProps {
   currentTeknisi: Teknisi;
@@ -70,25 +72,29 @@ interface DashboardProps {
 
 interface StatCardProps {
   id?: string;
+  tag: string;
   title: string;
   value: string | number;
   trendText: string;
   trendPositive?: boolean;
   icon: React.FC<{ className?: string }>;
-  gradient: string;
+  bgClass: string;
   onClick?: () => void;
   delay?: number;
   isLight: boolean;
 }
 
+const NB_BAR_PALETTE = ['#FFE135', '#FF5CA8', '#4DEEEA', '#A78BFA', '#FB923C'];
+
 const StatCard: React.FC<StatCardProps> = ({
   id,
+  tag,
   title,
   value,
   trendText,
   trendPositive = true,
   icon: Icon,
-  gradient,
+  bgClass,
   onClick,
   delay = 0,
   isLight,
@@ -97,39 +103,42 @@ const StatCard: React.FC<StatCardProps> = ({
     id={id}
     initial={{ opacity: 0, y: 14 }}
     animate={{ opacity: 1, y: 0 }}
-    transition={{ duration: 0.28, delay, ease: [0.16, 1, 0.3, 1] }}
+    transition={{ duration: 0.25, delay, ease: [0.16, 1, 0.3, 1] }}
     onClick={onClick}
-    className="v32-glass-card v32-glass-card-hover rounded-2xl p-5 cursor-pointer"
+    className={`rounded-sm border-[2.5px] border-black p-4 sm:p-5 cursor-pointer transition-transform duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 ${
+      isLight
+        ? `${bgClass} shadow-[5px_5px_0_#000] hover:shadow-[7px_7px_0_#000]`
+        : `${bgClass} shadow-[5px_5px_0_#ffe135] hover:shadow-[7px_7px_0_#ffe135]`
+    }`}
   >
-    <div className="flex items-start justify-between gap-3">
-      <div className="min-w-0">
-        <p className={`text-xs font-medium truncate ${isLight ? 'text-slate-500' : 'text-zinc-400'}`}>
-          {title}
-        </p>
-        <div className={`mt-2 text-2xl sm:text-3xl font-bold font-mono tabular-nums tracking-tight ${isLight ? 'text-slate-900' : 'text-white'}`}>
-          {value}
-        </div>
-      </div>
-      <div
-        className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br ${gradient} text-white shadow-md keep-white`}
-      >
-        <Icon className="h-5 w-5" />
+    <div className="flex items-start justify-between gap-2">
+      <span className="nb-tag-black inline-flex items-center px-2 py-0.5 font-mono text-[10px] font-black uppercase tracking-wider">
+        <span className="nb-tag-accent">{tag}</span>
+      </span>
+      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-sm border-2 border-black bg-white text-black shadow-[2px_2px_0_#000]">
+        <Icon className="h-4 w-4 text-black" />
       </div>
     </div>
 
-    <div
-      className={`mt-3 flex items-start gap-1 text-[11px] font-medium tabular-nums ${
-        trendPositive
-          ? isLight
-            ? 'text-emerald-600'
-            : 'text-emerald-400'
-          : isLight
-          ? 'text-amber-600'
-          : 'text-orange-400'
-      }`}
-    >
-      <ArrowUpRight className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-      <span className="leading-tight">{trendText}</span>
+    <div className="mt-3">
+      <p className="font-mono text-[11px] font-extrabold uppercase tracking-wider text-black">
+        {title}
+      </p>
+      <div className="mt-1 text-3xl sm:text-4xl font-black font-mono tabular-nums tracking-tight text-black">
+        {value}
+      </div>
+    </div>
+
+    <div className="mt-3.5 flex items-center gap-2">
+      <span className="nb-tag-black inline-flex items-center gap-1 px-2 py-0.5 font-mono text-[10px] font-black uppercase tracking-wide">
+        <ArrowUpRight className={`h-3 w-3 shrink-0 ${trendPositive ? 'nb-tag-green' : 'nb-tag-pink'}`} />
+        <span className={trendPositive ? 'nb-tag-green' : 'nb-tag-pink'}>
+          {trendPositive ? 'OPTIMAL' : 'CEK'}
+        </span>
+      </span>
+      <span className="font-mono text-[10px] font-bold uppercase text-black truncate">
+        {trendText}
+      </span>
     </div>
   </motion.div>
 );
@@ -493,10 +502,10 @@ export const Dashboard: React.FC<DashboardProps> = ({
   }, [perbaikan]);
 
   const kondisiProgressItems = [
-    { label: 'Kondisi Baik (Layak Pakai)', count: baikAlkes, color: 'from-emerald-500 to-teal-400', dot: 'bg-emerald-500' },
-    { label: 'Rusak Ringan', count: rusakRingan, color: 'from-amber-400 to-yellow-500', dot: 'bg-amber-400' },
-    { label: 'Rusak Sedang', count: rusakSedang, color: 'from-orange-500 to-amber-500', dot: 'bg-orange-500' },
-    { label: 'Rusak Berat / Afkir', count: rusakBerat, color: 'from-red-600 to-rose-500', dot: 'bg-red-500' },
+    { label: 'Kondisi Baik (Layak Pakai)', count: baikAlkes, colorHex: '#4DEEEA', swatch: 'bg-[#4DEEEA]' },
+    { label: 'Rusak Ringan', count: rusakRingan, colorHex: '#FFE135', swatch: 'bg-[#FFE135]' },
+    { label: 'Rusak Sedang', count: rusakSedang, colorHex: '#A78BFA', swatch: 'bg-[#A78BFA]' },
+    { label: 'Rusak Berat / Afkir', count: rusakBerat, colorHex: '#FF5CA8', swatch: 'bg-[#FF5CA8]' },
   ];
 
   return (
@@ -504,11 +513,21 @@ export const Dashboard: React.FC<DashboardProps> = ({
       {/* Compact Workspace Action Strip */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
         <div>
-          <h2 className={`text-lg sm:text-xl font-bold tracking-tight ${isLight ? 'text-slate-900' : 'text-white'}`}>
-            Ringkasan Dashboard
+          <h2 className={`text-lg sm:text-xl font-black uppercase tracking-tight ${isLight ? 'text-black' : 'text-white'}`}>
+            <TypewriterText
+              text="RINGKASAN DASHBOARD"
+              speedMs={42}
+              cursorClassName={isLight ? 'bg-black' : 'bg-[#FFE135]'}
+              keepCursorOnComplete={true}
+            />
           </h2>
-          <p className={`text-xs mt-0.5 ${isLight ? 'text-slate-500' : 'text-zinc-400'}`}>
-            RS PRIMA HUSADA SENGKANG · {totalRuanganCount} Ruangan Terdaftar · Monitoring Inventaris, PPM & Kalibrasi
+          <p className={`font-mono text-[11px] font-bold mt-0.5 ${isLight ? 'text-zinc-700' : 'text-zinc-300'}`}>
+            <TypewriterText
+              text={`RS PRIMA HUSADA SENGKANG · ${totalRuanganCount} Ruangan Terdaftar · Monitoring Inventaris, PPM & Kalibrasi`}
+              speedMs={20}
+              delayMs={450}
+              showCursor={false}
+            />
           </p>
         </div>
 
@@ -517,24 +536,24 @@ export const Dashboard: React.FC<DashboardProps> = ({
             id="btn-quick-scan-qr"
             type="button"
             onClick={onOpenQrScanner}
-            className="v32-accent-btn keep-white flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-orange-600 to-amber-600 px-3.5 py-2 text-xs font-semibold text-white shadow-md shadow-orange-950/30 hover:from-orange-500 hover:to-amber-500 transition-all whitespace-nowrap shrink-0 cursor-pointer"
+            className="nb-btn-yellow flex items-center gap-1.5 px-3.5 py-2 font-mono text-[11px] uppercase tracking-wide whitespace-nowrap shrink-0 cursor-pointer"
           >
-            <QrCode className="h-3.5 w-3.5" />
-            <span>Scan QR</span>
+            <QrCode className="h-3.5 w-3.5 text-black" />
+            <span>SCAN QR</span>
           </button>
 
           <button
             id="btn-quick-add-alkes"
             type="button"
             onClick={onOpenNewAlkesModal}
-            className={`flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-semibold transition-all whitespace-nowrap shrink-0 cursor-pointer ${
+            className={`flex items-center gap-1.5 rounded-sm border-2 px-3.5 py-2 font-mono text-[11px] font-extrabold uppercase tracking-wide transition-all whitespace-nowrap shrink-0 cursor-pointer ${
               isLight
-                ? 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
-                : 'border-white/10 bg-white/[0.04] text-zinc-200 hover:bg-white/[0.08]'
+                ? 'border-black bg-white text-black shadow-[3px_3px_0_#000] hover:bg-[#4DEEEA]'
+                : 'border-white/40 bg-zinc-900 text-white shadow-[3px_3px_0_#000] hover:border-[#FFE135]'
             }`}
           >
-            <Layers className="h-3.5 w-3.5 text-orange-500" />
-            <span>+ Input Alkes</span>
+            <Layers className="h-3.5 w-3.5" />
+            <span>+ INPUT ALKES</span>
           </button>
 
           {isAdminOrTeknisi && onOpenRuanganModal && (
@@ -542,14 +561,14 @@ export const Dashboard: React.FC<DashboardProps> = ({
               id="btn-quick-kelola-ruangan"
               type="button"
               onClick={onOpenRuanganModal}
-              className={`flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-semibold transition-all whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`flex items-center gap-1.5 rounded-sm border-2 px-3.5 py-2 font-mono text-[11px] font-extrabold uppercase tracking-wide transition-all whitespace-nowrap shrink-0 cursor-pointer ${
                 isLight
-                  ? 'border-amber-200 bg-amber-50 text-amber-800 hover:bg-amber-100'
-                  : 'border-amber-500/25 bg-amber-500/10 text-amber-300 hover:bg-amber-500/20'
+                  ? 'border-black bg-white text-black shadow-[3px_3px_0_#000] hover:bg-[#FFE135]'
+                  : 'border-white/40 bg-zinc-900 text-[#FFE135] shadow-[3px_3px_0_#000] hover:border-[#FFE135]'
               }`}
             >
-              <Building2 className="h-3.5 w-3.5 text-amber-500" />
-              <span>Kelola Ruangan</span>
+              <Building2 className="h-3.5 w-3.5" />
+              <span>KELOLA RUANGAN</span>
             </button>
           )}
 
@@ -557,14 +576,14 @@ export const Dashboard: React.FC<DashboardProps> = ({
             id="btn-quick-add-ppm"
             type="button"
             onClick={onOpenNewPpmModal}
-            className={`flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-semibold transition-all whitespace-nowrap shrink-0 cursor-pointer ${
+            className={`flex items-center gap-1.5 rounded-sm border-2 px-3.5 py-2 font-mono text-[11px] font-extrabold uppercase tracking-wide transition-all whitespace-nowrap shrink-0 cursor-pointer ${
               isLight
-                ? 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
-                : 'border-white/10 bg-white/[0.04] text-zinc-200 hover:bg-white/[0.08]'
+                ? 'border-black bg-white text-black shadow-[3px_3px_0_#000] hover:bg-[#4DEEEA]'
+                : 'border-white/40 bg-zinc-900 text-white shadow-[3px_3px_0_#000] hover:border-[#4DEEEA]'
             }`}
           >
-            <FileCheck2 className="h-3.5 w-3.5 text-emerald-500" />
-            <span>+ Lembar PPM</span>
+            <FileCheck2 className="h-3.5 w-3.5" />
+            <span>+ LEMBAR PPM</span>
           </button>
 
           <button
@@ -573,42 +592,43 @@ export const Dashboard: React.FC<DashboardProps> = ({
             onClick={() =>
               onOpenNewPermintaanModal ? onOpenNewPermintaanModal() : handleNav('permintaanBarang')
             }
-            className={`flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-semibold transition-all whitespace-nowrap shrink-0 cursor-pointer ${
+            className={`flex items-center gap-1.5 rounded-sm border-2 px-3.5 py-2 font-mono text-[11px] font-extrabold uppercase tracking-wide transition-all whitespace-nowrap shrink-0 cursor-pointer ${
               isLight
-                ? 'border-orange-200 bg-orange-50 text-orange-800 hover:bg-orange-100'
-                : 'border-orange-500/25 bg-orange-500/10 text-orange-300 hover:bg-orange-500/20'
+                ? 'border-black bg-white text-black shadow-[3px_3px_0_#000] hover:bg-[#FF5CA8]'
+                : 'border-white/40 bg-zinc-900 text-white shadow-[3px_3px_0_#000] hover:border-[#FF5CA8]'
             }`}
           >
-            <ClipboardList className="h-3.5 w-3.5 text-orange-500" />
-            <span>+ Permintaan Barang</span>
+            <ClipboardList className="h-3.5 w-3.5" />
+            <span>+ PERMINTAAN</span>
           </button>
 
           <button
             id="btn-quick-open-ai"
             type="button"
             onClick={() => handleNav('aiChat')}
-            className={`flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-semibold transition-all whitespace-nowrap shrink-0 cursor-pointer ${
+            className={`flex items-center gap-1.5 rounded-sm border-2 px-3.5 py-2 font-mono text-[11px] font-extrabold uppercase tracking-wide transition-all whitespace-nowrap shrink-0 cursor-pointer ${
               isLight
-                ? 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
-                : 'border-white/10 bg-white/[0.04] text-zinc-200 hover:bg-white/[0.08]'
+                ? 'border-black bg-white text-black shadow-[3px_3px_0_#000] hover:bg-[#A78BFA]'
+                : 'border-white/40 bg-zinc-900 text-white shadow-[3px_3px_0_#000] hover:border-[#A78BFA]'
             }`}
           >
-            <Sparkles className="h-3.5 w-3.5 text-orange-400" />
-            <span>AI Elektromedis</span>
+            <Sparkles className="h-3.5 w-3.5" />
+            <span>AI ELEKTROMEDIS</span>
           </button>
         </div>
       </div>
 
-      {/* Row 1: 4-Column V32 KPI Stat Cards */}
+      {/* Row 1: 4-Column Neo-Brutalist Colored KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <StatCard
           id="kpi-total-alkes"
-          title="Total Inventaris"
+          tag="01 / INVENTARIS"
+          title="TOTAL INVENTARIS"
           value={totalAlkes.toLocaleString('id-ID')}
-          trendText={`${totalRuanganCount} Ruangan RS PRIMA HUSADA SENGKANG`}
+          trendText={`${totalRuanganCount} RUANGAN`}
           trendPositive
           icon={Layers}
-          gradient="from-orange-500 to-amber-600"
+          bgClass="bg-[#FFE135]"
           onClick={() => handleNav('inventaris')}
           delay={0}
           isLight={isLight}
@@ -616,12 +636,13 @@ export const Dashboard: React.FC<DashboardProps> = ({
 
         <StatCard
           id="kpi-siap-pakai"
-          title="Kondisi Baik (Siap)"
+          tag="02 / SIAP PAKAI"
+          title="KONDISI BAIK"
           value={baikAlkes.toLocaleString('id-ID')}
-          trendText={`${persenBaik}% Kelaikan Operasional`}
+          trendText={`${persenBaik}% KELAIKAN`}
           trendPositive
           icon={CheckCircle2}
-          gradient="from-emerald-500 to-teal-600"
+          bgClass="bg-[#4DEEEA]"
           onClick={() => handleNav('inventaris')}
           delay={0.05}
           isLight={isLight}
@@ -629,12 +650,13 @@ export const Dashboard: React.FC<DashboardProps> = ({
 
         <StatCard
           id="kpi-terkalibrasi"
-          title="Terkalibrasi Valid"
+          tag="03 / KALIBRASI"
+          title="TERKALIBRASI VALID"
           value={terkalibrasi.toLocaleString('id-ID')}
-          trendText={`${perluKalibrasi} Perlu Kalibrasi Ulang`}
+          trendText={`${perluKalibrasi} PERLU KALIBRASI`}
           trendPositive={perluKalibrasi === 0}
           icon={ShieldCheck}
-          gradient="from-amber-500 to-orange-600"
+          bgClass="bg-[#FF5CA8]"
           onClick={() => handleNav('inventaris')}
           delay={0.1}
           isLight={isLight}
@@ -642,19 +664,20 @@ export const Dashboard: React.FC<DashboardProps> = ({
 
         <StatCard
           id="kpi-penarikan"
-          title="Perbaikan & Penarikan"
+          tag="04 / PERBAIKAN"
+          title="PERBAIKAN & BAP"
           value={(perbaikanAktifCount + penarikanAlatCount).toLocaleString('id-ID')}
-          trendText={`${(beritaAcara || []).length} Berita Acara BAP`}
+          trendText={`${(beritaAcara || []).length} BERITA ACARA`}
           trendPositive={perbaikanAktifCount + penarikanAlatCount === 0}
           icon={Wrench}
-          gradient="from-rose-500 to-red-600"
+          bgClass="bg-[#A78BFA]"
           onClick={() => handleNav(penarikanAlatCount > 0 ? 'beritaAcara' : 'perbaikan')}
           delay={0.15}
           isLight={isLight}
         />
       </div>
 
-      {/* Row 2: V32 Main Analytics Split (8 cols Performance Bar Chart + 4 cols Overview Circular Gauge) */}
+      {/* Row 2: Main Analytics Split (8 cols Performance Bar Chart + 4 cols Overview Circular Gauge) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
         {/* Left 8 Columns: Performance Bar Chart */}
         <motion.div
@@ -662,197 +685,180 @@ export const Dashboard: React.FC<DashboardProps> = ({
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.3, delay: 0.12 }}
-          className="lg:col-span-8 v32-glass-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between"
+          className="lg:col-span-8 v32-glass-card overflow-hidden flex flex-col justify-between"
         >
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
-            <div>
-              <h2 className={`text-base font-bold ${isLight ? 'text-slate-900' : 'text-white'}`}>
-                {perfChartMode === 'inventaris'
-                  ? 'Performa Sebaran Alat per Ruangan'
-                  : `Aktivitas Pemeliharaan & Perbaikan (${namaBulanLabel})`}
-              </h2>
-              <p className={`text-xs mt-0.5 ${isLight ? 'text-slate-500' : 'text-zinc-400'}`}>
-                {perfChartMode === 'inventaris'
-                  ? '10 unit ruangan dengan jumlah peralatan medis terbanyak'
-                  : 'Perbandingan kegiatan PPM dan perbaikan alat per ruangan'}
-              </p>
+          {/* Solid Black Neo-Brutalist Panel Header */}
+          <div className="nb-panel-header px-4 sm:px-5 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <span className="h-3 w-3 shrink-0 bg-[#FFE135] inline-block" aria-hidden="true" />
+              <div className="min-w-0">
+                <h2 className="font-mono text-xs sm:text-sm font-black uppercase tracking-wider truncate">
+                  {perfChartMode === 'inventaris'
+                    ? 'PERFORMA SEBARAN ALAT / TOP 10 RUANG'
+                    : `AKTIVITAS PPM & PERBAIKAN / ${namaBulanLabel.toUpperCase()}`}
+                </h2>
+              </div>
             </div>
 
-            <div className="flex items-center gap-2 self-start sm:self-auto">
-              <div
-                className={`flex items-center gap-1 rounded-xl p-1 border ${
-                  isLight ? 'bg-slate-100 border-slate-200' : 'bg-white/[0.04] border-white/10'
+            <div className="flex items-center gap-1.5 self-start sm:self-auto">
+              <button
+                type="button"
+                onClick={() => setPerfChartMode('inventaris')}
+                className={`px-2.5 py-1 rounded-sm border font-mono text-[11px] font-black uppercase transition-colors whitespace-nowrap cursor-pointer ${
+                  perfChartMode === 'inventaris'
+                    ? 'nb-panel-pill-active bg-white text-black border-white'
+                    : 'bg-zinc-900 text-white border-white/25 hover:border-[#FFE135]'
                 }`}
               >
-                <button
-                  type="button"
-                  onClick={() => setPerfChartMode('inventaris')}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
-                    perfChartMode === 'inventaris'
-                      ? isLight
-                        ? 'bg-white text-slate-900 shadow-xs'
-                        : 'bg-orange-500/20 text-orange-300 border border-orange-500/30'
-                      : isLight
-                      ? 'text-slate-600 hover:text-slate-900'
-                      : 'text-zinc-400 hover:text-white'
-                  }`}
-                >
-                  Sebaran Alkes
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setPerfChartMode('aktivitas')}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
-                    perfChartMode === 'aktivitas'
-                      ? isLight
-                        ? 'bg-white text-slate-900 shadow-xs'
-                        : 'bg-orange-500/20 text-orange-300 border border-orange-500/30'
-                      : isLight
-                      ? 'text-slate-600 hover:text-slate-900'
-                      : 'text-zinc-400 hover:text-white'
-                  }`}
-                >
-                  Aktivitas Bulan
-                </button>
-              </div>
+                SEBARAN ALKES
+              </button>
+              <button
+                type="button"
+                onClick={() => setPerfChartMode('aktivitas')}
+                className={`px-2.5 py-1 rounded-sm border font-mono text-[11px] font-black uppercase transition-colors whitespace-nowrap cursor-pointer ${
+                  perfChartMode === 'aktivitas'
+                    ? 'nb-panel-pill-active bg-white text-black border-white'
+                    : 'bg-zinc-900 text-white border-white/25 hover:border-[#FFE135]'
+                }`}
+              >
+                AKTIVITAS BULAN
+              </button>
             </div>
           </div>
 
-          <div className="h-64 sm:h-72 w-full">
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={activePerformanceData} margin={{ top: 22, right: 8, left: -16, bottom: 28 }}>
-                <defs>
-                  <linearGradient id="v32OrangeBar" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#fb923c" stopOpacity={1} />
-                    <stop offset="60%" stopColor="#f97316" stopOpacity={0.95} />
-                    <stop offset="100%" stopColor="#c2410c" stopOpacity={0.8} />
-                  </linearGradient>
-                  <linearGradient id="v32EmeraldBar" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#34d399" stopOpacity={1} />
-                    <stop offset="100%" stopColor="#059669" stopOpacity={0.85} />
-                  </linearGradient>
-                </defs>
-                <CartesianGrid
-                  strokeDasharray="3 3"
-                  vertical={false}
-                  stroke={isLight ? '#e2e8f0' : 'rgba(255,255,255,0.06)'}
-                />
-                <XAxis
-                  dataKey="name"
-                  stroke={isLight ? '#64748b' : '#71717a'}
-                  fontSize={10}
-                  interval={0}
-                  tickLine={false}
-                  axisLine={false}
-                  tick={(tickProps: any) => {
-                    const { x, y, payload, index } = tickProps;
-                    const labelText = String(payload?.value || '');
-                    const shortLabel = labelText.length > 13 ? `${labelText.slice(0, 12)}…` : labelText;
-                    return (
-                      <g transform={`translate(${x},${y})`}>
-                        <text
-                          x={0}
-                          y={0}
-                          dy={12}
-                          textAnchor="end"
-                          transform="rotate(-24)"
-                          fill={isLight ? '#c2410c' : '#fdba74'}
-                          fontSize={10}
-                          fontWeight={800}
-                          className="room-dim-bright-svg"
-                          style={{ animationDelay: `${(index || 0) * 0.22}s` }}
-                        >
-                          {shortLabel}
-                        </text>
-                      </g>
-                    );
-                  }}
-                />
-                <YAxis
-                  stroke={isLight ? '#64748b' : '#71717a'}
-                  fontSize={11}
-                  allowDecimals={false}
-                  tickLine={false}
-                  axisLine={false}
-                />
-                <RechartsTooltip
-                  cursor={{ fill: isLight ? 'rgba(249,115,22,0.08)' : 'rgba(255,255,255,0.04)' }}
-                  contentStyle={{
-                    backgroundColor: isLight ? '#ffffff' : '#171210',
-                    borderColor: isLight ? '#e2e8f0' : 'rgba(249,115,22,0.3)',
-                    borderRadius: '12px',
-                    fontSize: '12px',
-                    color: isLight ? '#0f172a' : '#fff',
-                    boxShadow: '0 10px 25px -5px rgba(0, 0, 0, 0.25)',
-                  }}
-                  itemStyle={{ color: isLight ? '#0f172a' : '#fff' }}
-                />
-                <Bar
-                  dataKey="primary"
-                  name={perfChartMode === 'inventaris' ? 'Jumlah Alkes' : 'Pemeliharaan (PPM)'}
-                  fill="url(#v32OrangeBar)"
-                  radius={[6, 6, 0, 0]}
-                  maxBarSize={36}
-                  className="cursor-pointer"
-                  onClick={(barData: any) => {
-                    const roomName = barData?.name || barData?.payload?.name;
-                    if (roomName) handleRoomClick(String(roomName));
-                  }}
+          <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between">
+            {activePerformanceData.length === 0 ? (
+              <div className="h-64 sm:h-72 w-full flex flex-col items-center justify-center text-center px-4">
+                <div className="flex items-end gap-2 h-24 mb-4" aria-hidden="true">
+                  {[
+                    { h: '40%', bg: 'bg-[#FFE135]' },
+                    { h: '70%', bg: 'bg-[#FF5CA8]' },
+                    { h: '52%', bg: 'bg-[#4DEEEA]' },
+                    { h: '86%', bg: 'bg-[#A78BFA]' },
+                    { h: '64%', bg: 'bg-[#FFE135]' },
+                    { h: '45%', bg: 'bg-[#4DEEEA]' },
+                  ].map((bar, i) => (
+                    <div
+                      key={i}
+                      className={`w-6 sm:w-8 border-2 border-black ${bar.bg} opacity-45`}
+                      style={{ height: bar.h }}
+                    />
+                  ))}
+                </div>
+                <p className={`font-mono text-xs sm:text-sm font-black uppercase tracking-wide ${isLight ? 'text-black' : 'text-white'}`}>
+                  BELUM ADA DATA ALAT KESEHATAN TERDAFTAR
+                </p>
+                <p className={`font-mono text-[11px] mt-1 max-w-md ${isLight ? 'text-zinc-700' : 'text-zinc-400'}`}>
+                  Tambahkan data inventaris alkes atau sinkronkan dari Google Spreadsheet untuk menampilkan grafik sebaran ruangan.
+                </p>
+                <button
+                  type="button"
+                  onClick={onOpenNewAlkesModal}
+                  className="nb-btn-yellow mt-4 flex items-center gap-1.5 px-3.5 py-2 font-mono text-[11px] uppercase cursor-pointer"
                 >
-                  <LabelList
-                    dataKey="primary"
-                    position="top"
-                    content={(labelProps: any) => {
-                      const { x, y, width, value, index } = labelProps;
-                      if (value === undefined || value === null) return null;
+                  <Plus className="h-3.5 w-3.5 text-black" />
+                  <span>TAMBAH ALKES PERTAMA</span>
+                </button>
+              </div>
+            ) : (
+            <div className="h-64 sm:h-72 w-full">
+              <ResponsiveContainer width="100%" height="100%">
+                <BarChart data={activePerformanceData} margin={{ top: 22, right: 8, left: -16, bottom: 28 }}>
+                  <CartesianGrid
+                    strokeDasharray="3 3"
+                    vertical={false}
+                    stroke={isLight ? 'rgba(0,0,0,0.12)' : 'rgba(255,255,255,0.1)'}
+                  />
+                  <XAxis
+                    dataKey="name"
+                    stroke={isLight ? '#000000' : '#a1a1aa'}
+                    fontSize={10}
+                    interval={0}
+                    tickLine={false}
+                    axisLine={{ stroke: isLight ? '#000000' : '#52525b', strokeWidth: 2 }}
+                    tick={(tickProps: any) => {
+                      const { x, y, payload, index } = tickProps;
+                      const labelText = String(payload?.value || '');
+                      const shortLabel = labelText.length > 13 ? `${labelText.slice(0, 12)}…` : labelText;
                       return (
-                        <text
-                          x={Number(x) + Number(width) / 2}
-                          y={Number(y) - 6}
-                          textAnchor="middle"
-                          fill={isLight ? '#9a3412' : '#fed7aa'}
-                          fontSize={11}
-                          fontWeight={900}
-                          fontFamily="JetBrains Mono, monospace"
-                          className="room-dim-bright-svg"
-                          style={{ animationDelay: `${(index || 0) * 0.22}s` }}
-                        >
-                          {value}
-                        </text>
+                        <g transform={`translate(${x},${y})`}>
+                          <text
+                            x={0}
+                            y={0}
+                            dy={12}
+                            textAnchor="end"
+                            transform="rotate(-24)"
+                            fill={isLight ? '#000000' : '#FFE135'}
+                            fontSize={10}
+                            fontWeight={800}
+                            className="room-dim-bright-svg"
+                            style={{ animationDelay: `${(index || 0) * 0.22}s` }}
+                          >
+                            {shortLabel}
+                          </text>
+                        </g>
                       );
                     }}
                   />
-                </Bar>
-                {perfChartMode === 'aktivitas' && (
+                  <YAxis
+                    stroke={isLight ? '#000000' : '#a1a1aa'}
+                    fontSize={11}
+                    allowDecimals={false}
+                    tickLine={false}
+                    axisLine={{ stroke: isLight ? '#000000' : '#52525b', strokeWidth: 2 }}
+                  />
+                  <RechartsTooltip
+                    cursor={{ fill: isLight ? 'rgba(255, 225, 53, 0.2)' : 'rgba(255,255,255,0.06)' }}
+                    contentStyle={{
+                      backgroundColor: isLight ? '#ffffff' : '#18181b',
+                      borderColor: '#000000',
+                      borderWidth: '2px',
+                      borderRadius: '4px',
+                      fontSize: '12px',
+                      fontWeight: 700,
+                      color: isLight ? '#000000' : '#ffffff',
+                      boxShadow: '4px 4px 0 #000000',
+                    }}
+                    itemStyle={{ color: isLight ? '#000000' : '#ffffff' }}
+                  />
                   <Bar
-                    dataKey="secondary"
-                    name="Perbaikan (SPK)"
-                    fill="url(#v32EmeraldBar)"
-                    radius={[6, 6, 0, 0]}
+                    dataKey="primary"
+                    name={perfChartMode === 'inventaris' ? 'Jumlah Alkes' : 'Pemeliharaan (PPM)'}
+                    radius={[0, 0, 0, 0]}
                     maxBarSize={36}
+                    stroke="#000000"
+                    strokeWidth={2}
                     className="cursor-pointer"
                     onClick={(barData: any) => {
                       const roomName = barData?.name || barData?.payload?.name;
                       if (roomName) handleRoomClick(String(roomName));
                     }}
                   >
+                    {activePerformanceData.map((_, idx) => (
+                      <Cell
+                        key={`cell-primary-${idx}`}
+                        fill={NB_BAR_PALETTE[idx % NB_BAR_PALETTE.length]}
+                        stroke="#000000"
+                        strokeWidth={2}
+                      />
+                    ))}
                     <LabelList
-                      dataKey="secondary"
+                      dataKey="primary"
                       position="top"
                       content={(labelProps: any) => {
                         const { x, y, width, value, index } = labelProps;
-                        if (!value) return null;
+                        if (value === undefined || value === null) return null;
                         return (
                           <text
                             x={Number(x) + Number(width) / 2}
                             y={Number(y) - 6}
                             textAnchor="middle"
-                            fill={isLight ? '#047857' : '#6ee7b7'}
-                            fontSize={10}
+                            fill={isLight ? '#000000' : '#FFE135'}
+                            fontSize={11}
                             fontWeight={900}
                             fontFamily="JetBrains Mono, monospace"
                             className="room-dim-bright-svg"
-                            style={{ animationDelay: `${(index || 0) * 0.22 + 0.11}s` }}
+                            style={{ animationDelay: `${(index || 0) * 0.22}s` }}
                           >
                             {value}
                           </text>
@@ -860,60 +866,101 @@ export const Dashboard: React.FC<DashboardProps> = ({
                       }}
                     />
                   </Bar>
-                )}
-              </BarChart>
-            </ResponsiveContainer>
-          </div>
-
-          {/* Live Animasi Redup-Terang: Daftar Nama Ruangan & Jumlah Alat */}
-          {activePerformanceData.length > 0 && (
-            <div
-              className={`mt-3 pt-3 border-t grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2 ${
-                isLight ? 'border-slate-200' : 'border-white/10'
-              }`}
-            >
-              {activePerformanceData.map((row, idx) => {
-                const roomPreset = getRoomColorPreset(row.name, ruanganList);
-                const delayStyle = { animationDelay: `${idx * 0.24}s` };
-                const totalCount =
-                  perfChartMode === 'inventaris'
-                    ? row.primary
-                    : row.primary + ((row as { secondary?: number }).secondary || 0);
-
-                return (
-                  <button
-                    key={row.name}
-                    type="button"
-                    onClick={() => handleRoomClick(row.name)}
-                    style={delayStyle}
-                    className={`room-chip-dim-bright group flex items-center justify-between gap-2 rounded-xl border px-2.5 py-2 text-left cursor-pointer ${
-                      isLight
-                        ? 'bg-slate-50 border-slate-200 hover:border-orange-400'
-                        : 'bg-white/[0.03] border-white/10 hover:border-orange-500/40'
-                    }`}
-                    title={`Klik untuk membuka ${
-                      perfChartMode === 'inventaris' ? 'Inventaris Alkes' : 'Pemeliharaan PPM'
-                    } ruang ${row.name} (${totalCount})`}
-                  >
-                    <span
-                      style={delayStyle}
-                      className={`inventaris-room-badge keep-white room-name-dim-bright inline-flex items-center rounded-md border px-1.5 py-0.5 text-[10px] font-black uppercase text-white truncate max-w-[68%] ${roomPreset.badgeClass}`}
+                  {perfChartMode === 'aktivitas' && (
+                    <Bar
+                      dataKey="secondary"
+                      name="Perbaikan (SPK)"
+                      fill="#4DEEEA"
+                      stroke="#000000"
+                      strokeWidth={2}
+                      radius={[0, 0, 0, 0]}
+                      maxBarSize={36}
+                      className="cursor-pointer"
+                      onClick={(barData: any) => {
+                        const roomName = barData?.name || barData?.payload?.name;
+                        if (roomName) handleRoomClick(String(roomName));
+                      }}
                     >
-                      {row.name}
-                    </span>
-                    <span
-                      style={delayStyle}
-                      className={`room-count-dim-bright font-mono text-xs font-black tabular-nums shrink-0 ${
-                        isLight ? 'text-orange-700' : 'text-amber-300'
-                      }`}
-                    >
-                      {totalCount}
-                    </span>
-                  </button>
-                );
-              })}
+                      <LabelList
+                        dataKey="secondary"
+                        position="top"
+                        content={(labelProps: any) => {
+                          const { x, y, width, value, index } = labelProps;
+                          if (!value) return null;
+                          return (
+                            <text
+                              x={Number(x) + Number(width) / 2}
+                              y={Number(y) - 6}
+                              textAnchor="middle"
+                              fill={isLight ? '#000000' : '#4DEEEA'}
+                              fontSize={10}
+                              fontWeight={900}
+                              fontFamily="JetBrains Mono, monospace"
+                              className="room-dim-bright-svg"
+                              style={{ animationDelay: `${(index || 0) * 0.22 + 0.11}s` }}
+                            >
+                              {value}
+                            </text>
+                          );
+                        }}
+                      />
+                    </Bar>
+                  )}
+                </BarChart>
+              </ResponsiveContainer>
             </div>
-          )}
+            )}
+
+            {/* Live Ruangan & Jumlah Alat Chips */}
+            {activePerformanceData.length > 0 && (
+              <div
+                className={`mt-3 pt-3 border-t-2 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2 ${
+                  isLight ? 'border-black' : 'border-white/15'
+                }`}
+              >
+                {activePerformanceData.map((row, idx) => {
+                  const roomPreset = getRoomColorPreset(row.name, ruanganList);
+                  const delayStyle = { animationDelay: `${idx * 0.24}s` };
+                  const totalCount =
+                    perfChartMode === 'inventaris'
+                      ? row.primary
+                      : row.primary + ((row as { secondary?: number }).secondary || 0);
+
+                  return (
+                    <button
+                      key={row.name}
+                      type="button"
+                      onClick={() => handleRoomClick(row.name)}
+                      style={delayStyle}
+                      className={`room-chip-dim-bright group flex items-center justify-between gap-2 rounded-sm border-2 px-2.5 py-1.5 text-left cursor-pointer ${
+                        isLight
+                          ? 'bg-[#FBFBF8] border-black hover:bg-[#FFE135]'
+                          : 'bg-zinc-900 border-white/30 hover:border-[#FFE135]'
+                      }`}
+                      title={`Klik untuk membuka ${
+                        perfChartMode === 'inventaris' ? 'Inventaris Alkes' : 'Pemeliharaan PPM'
+                      } ruang ${row.name} (${totalCount})`}
+                    >
+                      <span
+                        style={delayStyle}
+                        className={`inventaris-room-badge keep-white room-name-dim-bright inline-flex items-center rounded-sm border px-1.5 py-0.5 text-[10px] font-black uppercase text-white truncate max-w-[68%] ${roomPreset.badgeClass}`}
+                      >
+                        {row.name}
+                      </span>
+                      <span
+                        style={delayStyle}
+                        className={`room-count-dim-bright font-mono text-xs font-black tabular-nums shrink-0 ${
+                          isLight ? 'text-black' : 'text-[#FFE135]'
+                        }`}
+                      >
+                        {totalCount}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+          </div>
         </motion.div>
 
         {/* Right 4 Columns: Circular Ring Overview Gauge */}
@@ -922,122 +969,99 @@ export const Dashboard: React.FC<DashboardProps> = ({
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.3, delay: 0.16 }}
-          className="lg:col-span-4 v32-glass-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between"
+          className="lg:col-span-4 v32-glass-card overflow-hidden flex flex-col justify-between"
         >
-          <div className="flex items-start justify-between gap-2">
-            <div>
-              <h2 className={`text-base font-bold ${isLight ? 'text-slate-900' : 'text-white'}`}>
-                Overview Kesiapan
+          <div className="nb-panel-header px-4 sm:px-5 py-3 flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2 min-w-0">
+              <span className="h-3 w-3 shrink-0 bg-[#4DEEEA] inline-block" aria-hidden="true" />
+              <h2 className="font-mono text-xs sm:text-sm font-black uppercase tracking-wider truncate">
+                OVERVIEW KESIAPAN
               </h2>
-              <p className={`text-xs mt-0.5 ${isLight ? 'text-slate-500' : 'text-zinc-400'}`}>
-                {overviewMode === 'kesiapan' ? 'Rasio alkes kondisi baik' : 'Rasio alkes terkalibrasi'}
-              </p>
             </div>
 
-            <div
-              className={`flex items-center gap-1 rounded-xl p-1 border ${
-                isLight ? 'bg-slate-100 border-slate-200' : 'bg-white/[0.04] border-white/10'
-              }`}
-            >
+            <div className="flex items-center gap-1 shrink-0">
               <button
                 type="button"
                 onClick={() => setOverviewMode('kesiapan')}
-                className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer ${
+                className={`px-2 py-1 rounded-sm border font-mono text-[10px] font-black uppercase transition-colors cursor-pointer ${
                   overviewMode === 'kesiapan'
-                    ? isLight
-                      ? 'bg-white text-slate-900 shadow-xs'
-                      : 'bg-orange-500/20 text-orange-300'
-                    : isLight
-                    ? 'text-slate-600 hover:text-slate-900'
-                    : 'text-zinc-400 hover:text-white'
+                    ? 'nb-panel-pill-active bg-white text-black border-white'
+                    : 'bg-zinc-900 text-white border-white/25 hover:border-[#FFE135]'
                 }`}
               >
-                Siap
+                SIAP
               </button>
               <button
                 type="button"
                 onClick={() => setOverviewMode('kalibrasi')}
-                className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer ${
+                className={`px-2 py-1 rounded-sm border font-mono text-[10px] font-black uppercase transition-colors cursor-pointer ${
                   overviewMode === 'kalibrasi'
-                    ? isLight
-                      ? 'bg-white text-slate-900 shadow-xs'
-                      : 'bg-orange-500/20 text-orange-300'
-                    : isLight
-                    ? 'text-slate-600 hover:text-slate-900'
-                    : 'text-zinc-400 hover:text-white'
+                    ? 'nb-panel-pill-active bg-white text-black border-white'
+                    : 'bg-zinc-900 text-white border-white/25 hover:border-[#FFE135]'
                 }`}
               >
-                Kalibrasi
+                KALIBRASI
               </button>
             </div>
           </div>
 
-          {/* Centered SVG Radial Gauge */}
-          <div className="my-4 flex items-center justify-center">
-            <div className="relative flex h-44 w-44 items-center justify-center">
-              <svg className="h-full w-full -rotate-90" viewBox="0 0 160 160">
-                <defs>
-                  <linearGradient id="v32RingGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stopColor="#fbbf24" />
-                    <stop offset="50%" stopColor="#f97316" />
-                    <stop offset="100%" stopColor="#ea580c" />
-                  </linearGradient>
-                </defs>
-                {/* Track */}
-                <circle
-                  cx="80"
-                  cy="80"
-                  r={radius}
-                  fill="none"
-                  stroke={isLight ? '#e2e8f0' : 'rgba(255,255,255,0.07)'}
-                  strokeWidth="12"
-                />
-                {/* Progress */}
-                <motion.circle
-                  cx="80"
-                  cy="80"
-                  r={radius}
-                  fill="none"
-                  stroke="url(#v32RingGradient)"
-                  strokeWidth="12"
-                  strokeLinecap="round"
-                  strokeDasharray={circumference}
-                  initial={{ strokeDashoffset: circumference }}
-                  animate={{ strokeDashoffset }}
-                  transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-                />
-              </svg>
+          <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between">
+            {/* Centered SVG Radial Gauge */}
+            <div className="my-3 flex items-center justify-center">
+              <div className="relative flex h-44 w-44 items-center justify-center">
+                <svg className="h-full w-full -rotate-90" viewBox="0 0 160 160">
+                  {/* Track */}
+                  <circle
+                    cx="80"
+                    cy="80"
+                    r={radius}
+                    fill="none"
+                    stroke={isLight ? '#e4e4e7' : 'rgba(255,255,255,0.12)'}
+                    strokeWidth="16"
+                  />
+                  {/* Progress */}
+                  <motion.circle
+                    cx="80"
+                    cy="80"
+                    r={radius}
+                    fill="none"
+                    stroke={overviewMode === 'kesiapan' ? '#FFE135' : '#4DEEEA'}
+                    strokeWidth="16"
+                    strokeLinecap="butt"
+                    strokeDasharray={circumference}
+                    initial={{ strokeDashoffset: circumference }}
+                    animate={{ strokeDashoffset }}
+                    transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+                  />
+                </svg>
 
-              <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-                <span className={`font-mono text-3xl font-bold tabular-nums ${isLight ? 'text-slate-900' : 'text-white'}`}>
-                  {activeGaugePercent}%
-                </span>
-                <span className={`text-[11px] font-medium mt-0.5 tabular-nums ${isLight ? 'text-slate-500' : 'text-zinc-400'}`}>
-                  {overviewMode === 'kesiapan' ? `${baikAlkes} dari ${totalAlkes}` : `${terkalibrasi} dari ${totalAlkes}`} unit
-                </span>
+                <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
+                  <span className={`font-mono text-3xl font-black tabular-nums ${isLight ? 'text-black' : 'text-white'}`}>
+                    {activeGaugePercent}%
+                  </span>
+                  <span className={`font-mono text-[10px] font-bold uppercase mt-0.5 tabular-nums ${isLight ? 'text-zinc-700' : 'text-zinc-300'}`}>
+                    {overviewMode === 'kesiapan' ? `${baikAlkes} / ${totalAlkes}` : `${terkalibrasi} / ${totalAlkes}`} UNIT
+                  </span>
+                </div>
               </div>
             </div>
-          </div>
 
-          {/* Clean 3-column Summary Footer */}
-          <div
-            className={`grid grid-cols-3 gap-2 pt-3 border-t text-center ${
-              isLight ? 'border-slate-200' : 'border-white/10'
-            }`}
-          >
-            <div>
-              <p className={`text-[11px] ${isLight ? 'text-slate-500' : 'text-zinc-400'}`}>Baik</p>
-              <p className="font-mono text-sm font-bold text-emerald-500 tabular-nums mt-0.5">{baikAlkes}</p>
-            </div>
-            <div>
-              <p className={`text-[11px] ${isLight ? 'text-slate-500' : 'text-zinc-400'}`}>Ringan/Sdg</p>
-              <p className="font-mono text-sm font-bold text-amber-500 tabular-nums mt-0.5">
-                {rusakRingan + rusakSedang}
-              </p>
-            </div>
-            <div>
-              <p className={`text-[11px] ${isLight ? 'text-slate-500' : 'text-zinc-400'}`}>Berat</p>
-              <p className="font-mono text-sm font-bold text-rose-500 tabular-nums mt-0.5">{rusakBerat}</p>
+            {/* Clean 3-column Neo-Brutalist Summary Footer */}
+            <div className="grid grid-cols-3 gap-2 pt-3 border-t-2 border-black dark:border-white/20 text-center">
+              <div className="rounded-sm border-2 border-black bg-[#4DEEEA] p-2">
+                <p className="font-mono text-[10px] font-black uppercase text-black">BAIK</p>
+                <p className="font-mono text-sm font-black text-black tabular-nums mt-0.5">{baikAlkes}</p>
+              </div>
+              <div className="rounded-sm border-2 border-black bg-[#FFE135] p-2">
+                <p className="font-mono text-[10px] font-black uppercase text-black">RINGAN/SDG</p>
+                <p className="font-mono text-sm font-black text-black tabular-nums mt-0.5">
+                  {rusakRingan + rusakSedang}
+                </p>
+              </div>
+              <div className="rounded-sm border-2 border-black bg-[#FF5CA8] p-2">
+                <p className="font-mono text-[10px] font-black uppercase text-black">BERAT</p>
+                <p className="font-mono text-sm font-black text-black tabular-nums mt-0.5">{rusakBerat}</p>
+              </div>
             </div>
           </div>
         </motion.div>
@@ -1046,287 +1070,264 @@ export const Dashboard: React.FC<DashboardProps> = ({
       {/* Row 3: Secondary Operational Grid (6 cols Urgent/EKG + 6 cols Kondisi/Thread) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
         {/* Left 6 cols: Perhatian Segera / Live EKG Monitor */}
-        <div id="panel-urgent-alerts" className="lg:col-span-6 v32-glass-card rounded-2xl p-5 sm:p-6 flex flex-col">
-          <div className={`flex flex-wrap items-center justify-between gap-3 border-b pb-3.5 mb-4 ${isLight ? 'border-slate-200' : 'border-white/10'}`}>
-            <div>
-              <h2 className={`text-base font-bold ${isLight ? 'text-slate-900' : 'text-white'}`}>
-                {leftOpsTab === 'perhatian' ? 'Alat Medis Butuh Perhatian' : 'Live EKG Telemetri'}
+        <div id="panel-urgent-alerts" className="lg:col-span-6 v32-glass-card overflow-hidden flex flex-col">
+          <div className="nb-panel-header px-4 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2 min-w-0">
+              <span className="h-3 w-3 shrink-0 bg-[#FF5CA8] inline-block" aria-hidden="true" />
+              <h2 className="font-mono text-xs sm:text-sm font-black uppercase tracking-wider truncate">
+                {leftOpsTab === 'perhatian' ? 'ALAT BUTUH PERHATIAN' : 'LIVE EKG TELEMETRI'}
               </h2>
-              <p className={`text-xs mt-0.5 ${isLight ? 'text-slate-500' : 'text-zinc-400'}`}>
-                {leftOpsTab === 'perhatian'
-                  ? 'Kalibrasi kadaluarsa, rusak berat, atau rekomendasi penarikan'
-                  : 'Simulasi sinyal elektrokardiograf kalibrasi unit'}
-              </p>
             </div>
 
-            <div
-              className={`flex items-center gap-1 rounded-xl p-1 border ${
-                isLight ? 'bg-slate-100 border-slate-200' : 'bg-white/[0.04] border-white/10'
-              }`}
-            >
+            <div className="flex items-center gap-1.5">
               <button
                 type="button"
                 onClick={() => setLeftOpsTab('perhatian')}
-                className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                className={`px-2.5 py-1 rounded-sm border font-mono text-[10px] font-black uppercase transition-colors cursor-pointer ${
                   leftOpsTab === 'perhatian'
-                    ? isLight
-                      ? 'bg-white text-slate-900 shadow-xs'
-                      : 'bg-orange-500/20 text-orange-300'
-                    : isLight
-                    ? 'text-slate-600 hover:text-slate-900'
-                    : 'text-zinc-400 hover:text-white'
+                    ? 'nb-panel-pill-active bg-white text-black border-white'
+                    : 'bg-zinc-900 text-white border-white/25 hover:border-[#FFE135]'
                 }`}
               >
-                Perhatian ({urgentList.length})
+                PERHATIAN ({urgentList.length})
               </button>
               <button
                 type="button"
                 onClick={() => setLeftOpsTab('ekg')}
-                className={`flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                className={`flex items-center gap-1 px-2.5 py-1 rounded-sm border font-mono text-[10px] font-black uppercase transition-colors cursor-pointer ${
                   leftOpsTab === 'ekg'
-                    ? isLight
-                      ? 'bg-white text-slate-900 shadow-xs'
-                      : 'bg-orange-500/20 text-orange-300'
-                    : isLight
-                    ? 'text-slate-600 hover:text-slate-900'
-                    : 'text-zinc-400 hover:text-white'
+                    ? 'nb-panel-pill-active bg-white text-black border-white'
+                    : 'bg-zinc-900 text-white border-white/25 hover:border-[#FFE135]'
                 }`}
               >
-                <HeartPulse className="h-3.5 w-3.5" />
-                <span>EKG Live</span>
+                <HeartPulse className="h-3 w-3" />
+                <span>EKG LIVE</span>
               </button>
             </div>
           </div>
 
-          {leftOpsTab === 'ekg' ? (
-            <div className="flex-1 flex flex-col justify-center">
-              <EkgMonitor bpm={75} />
-            </div>
-          ) : urgentList.length === 0 ? (
-            <div className="flex-1 flex flex-col items-center justify-center py-8 text-center">
-              <CheckCircle2 className="h-9 w-9 text-emerald-500 mb-2" />
-              <p className={`text-sm font-semibold ${isLight ? 'text-slate-800' : 'text-zinc-200'}`}>
-                Semua Alat Berfungsi Optimal
-              </p>
-              <p className="text-xs text-zinc-500 mt-0.5">
-                Tidak ada alkes yang membutuhkan penarikan mendesak saat ini.
-              </p>
-            </div>
-          ) : (
-            <div className={`divide-y space-y-1 ${isLight ? 'divide-slate-200' : 'divide-white/[0.07]'}`}>
-              {urgentList.slice(0, 5).map((item) => (
-                <div
-                  key={item.id}
-                  className="flex items-center justify-between gap-3 py-2.5 first:pt-0 last:pb-0"
-                >
-                  <div className="min-w-0 flex-1">
-                    <p className={`text-sm font-semibold truncate ${isLight ? 'text-slate-900' : 'text-white'}`}>
-                      {item.namaAlat}
-                    </p>
-                    <p className="text-xs text-zinc-400 truncate mt-0.5">
-                      <span
-                        className={`inventaris-room-badge keep-white inline-flex items-center rounded-md border px-1.5 py-0.5 text-[10px] font-black uppercase text-white ${getRoomColorPreset(item.ruangan, ruanganList).badgeClass}`}
-                      >
-                        {item.ruangan}
-                      </span>
-                      <span aria-hidden="true"> · </span>
-                      <span className="font-mono">{item.serialNumber}</span>
-                      <span aria-hidden="true"> · </span>
-                      <span className="text-rose-400 font-medium">{item.kondisi}</span>
-                    </p>
-                  </div>
-
-                  {item.keterangan === 'Penarikan Alat' ? (
-                    <button
-                      type="button"
-                      onClick={() => handleBapTrigger(item)}
-                      className="v32-accent-btn keep-white shrink-0 rounded-lg bg-red-600 hover:bg-red-500 px-3 py-1.5 text-xs font-semibold text-white transition-colors cursor-pointer"
-                    >
-                      Buat BAP
-                    </button>
-                  ) : (
-                    <button
-                      type="button"
-                      onClick={() => handleNav('inventaris')}
-                      className={`shrink-0 rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
-                        isLight
-                          ? 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100'
-                          : 'border-white/10 bg-white/[0.04] text-zinc-200 hover:bg-white/[0.08]'
-                      }`}
-                    >
-                      Detail
-                    </button>
-                  )}
+          <div className="p-4 sm:p-5 flex-1 flex flex-col">
+            {leftOpsTab === 'ekg' ? (
+              <div className="flex-1 flex flex-col justify-center">
+                <EkgMonitor bpm={75} />
+              </div>
+            ) : urgentList.length === 0 ? (
+              <div className="flex-1 flex flex-col items-center justify-center py-8 text-center">
+                <div className="flex h-11 w-11 items-center justify-center rounded-sm border-2 border-black bg-[#4DEEEA] text-black shadow-[3px_3px_0_#000] mb-3">
+                  <CheckCircle2 className="h-6 w-6 text-black" />
                 </div>
-              ))}
-            </div>
-          )}
+                <p className={`text-sm font-black uppercase ${isLight ? 'text-black' : 'text-white'}`}>
+                  Semua Alat Berfungsi Optimal
+                </p>
+                <p className="font-mono text-xs text-zinc-600 dark:text-zinc-400 mt-1">
+                  Tidak ada alkes yang membutuhkan penarikan mendesak saat ini.
+                </p>
+              </div>
+            ) : (
+              <div className="space-y-2.5">
+                {urgentList.slice(0, 5).map((item) => (
+                  <div
+                    key={item.id}
+                    className={`flex items-center justify-between gap-3 rounded-sm border-2 p-2.5 ${
+                      isLight ? 'border-black bg-[#FBFBF8]' : 'border-white/25 bg-zinc-900'
+                    }`}
+                  >
+                    <div className="min-w-0 flex-1">
+                      <p className={`text-sm font-black truncate ${isLight ? 'text-black' : 'text-white'}`}>
+                        {item.namaAlat}
+                      </p>
+                      <p className="text-xs text-zinc-600 dark:text-zinc-300 truncate mt-0.5">
+                        <span
+                          className={`inventaris-room-badge keep-white inline-flex items-center rounded-sm border px-1.5 py-0.5 text-[10px] font-black uppercase text-white ${getRoomColorPreset(item.ruangan, ruanganList).badgeClass}`}
+                        >
+                          {item.ruangan}
+                        </span>
+                        <span aria-hidden="true"> · </span>
+                        <span className="font-mono">{item.serialNumber}</span>
+                        <span aria-hidden="true"> · </span>
+                        <span className="font-bold text-rose-600 dark:text-[#FF5CA8]">{item.kondisi}</span>
+                      </p>
+                    </div>
+
+                    {item.keterangan === 'Penarikan Alat' ? (
+                      <button
+                        type="button"
+                        onClick={() => handleBapTrigger(item)}
+                        className="shrink-0 rounded-sm border-2 border-black bg-[#FF5CA8] px-3 py-1.5 font-mono text-[11px] font-black uppercase text-black shadow-[2px_2px_0_#000] hover:bg-pink-400 cursor-pointer"
+                      >
+                        BUAT BAP
+                      </button>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => handleNav('inventaris')}
+                        className={`shrink-0 rounded-sm border-2 px-3 py-1.5 font-mono text-[11px] font-black uppercase transition-colors cursor-pointer ${
+                          isLight
+                            ? 'border-black bg-white text-black shadow-[2px_2px_0_#000] hover:bg-[#FFE135]'
+                            : 'border-white/30 bg-zinc-800 text-white hover:border-[#FFE135]'
+                        }`}
+                      >
+                        DETAIL
+                      </button>
+                    )}
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
         </div>
 
-        {/* Right 6 cols: Distribusi Kondisi Progress Bars / Thread Diskusi */}
-        <div id="dashboard-comment-threads" className="lg:col-span-6 v32-glass-card rounded-2xl p-5 sm:p-6 flex flex-col">
-          <div className={`flex flex-wrap items-center justify-between gap-3 border-b pb-3.5 mb-4 ${isLight ? 'border-slate-200' : 'border-white/10'}`}>
-            <div>
-              <h2 className={`text-base font-bold ${isLight ? 'text-slate-900' : 'text-white'}`}>
-                {rightOpsTab === 'kondisi' ? 'Distribusi Kondisi Alat' : 'Thread Komunikasi Perbaikan'}
+        {/* Right 6 cols: Distribusi Kondisi Progress Bars / Thread Diskusi (Matches Traffic Sources Rows) */}
+        <div id="dashboard-comment-threads" className="lg:col-span-6 v32-glass-card overflow-hidden flex flex-col">
+          <div className="nb-panel-header px-4 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2 min-w-0">
+              <span className="h-3 w-3 shrink-0 bg-[#FFE135] inline-block" aria-hidden="true" />
+              <h2 className="font-mono text-xs sm:text-sm font-black uppercase tracking-wider truncate">
+                {rightOpsTab === 'kondisi' ? 'DISTRIBUSI KONDISI ALAT' : 'THREAD KOMUNIKASI'}
               </h2>
-              <p className={`text-xs mt-0.5 ${isLight ? 'text-slate-500' : 'text-zinc-400'}`}>
-                {rightOpsTab === 'kondisi'
-                  ? 'Proporsi fisik dan status operasional inventaris'
-                  : 'Diskusi langsung teknisi dan petugas ruangan'}
-              </p>
             </div>
 
-            <div
-              className={`flex items-center gap-1 rounded-xl p-1 border ${
-                isLight ? 'bg-slate-100 border-slate-200' : 'bg-white/[0.04] border-white/10'
-              }`}
-            >
+            <div className="flex items-center gap-1.5">
               <button
                 type="button"
                 onClick={() => setRightOpsTab('kondisi')}
-                className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                className={`px-2.5 py-1 rounded-sm border font-mono text-[10px] font-black uppercase transition-colors cursor-pointer ${
                   rightOpsTab === 'kondisi'
-                    ? isLight
-                      ? 'bg-white text-slate-900 shadow-xs'
-                      : 'bg-orange-500/20 text-orange-300'
-                    : isLight
-                    ? 'text-slate-600 hover:text-slate-900'
-                    : 'text-zinc-400 hover:text-white'
+                    ? 'nb-panel-pill-active bg-white text-black border-white'
+                    : 'bg-zinc-900 text-white border-white/25 hover:border-[#FFE135]'
                 }`}
               >
-                Kondisi
+                KONDISI
               </button>
               <button
                 type="button"
                 onClick={() => setRightOpsTab('thread')}
-                className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                className={`px-2.5 py-1 rounded-sm border font-mono text-[10px] font-black uppercase transition-colors cursor-pointer ${
                   rightOpsTab === 'thread'
-                    ? isLight
-                      ? 'bg-white text-slate-900 shadow-xs'
-                      : 'bg-orange-500/20 text-orange-300'
-                    : isLight
-                    ? 'text-slate-600 hover:text-slate-900'
-                    : 'text-zinc-400 hover:text-white'
+                    ? 'nb-panel-pill-active bg-white text-black border-white'
+                    : 'bg-zinc-900 text-white border-white/25 hover:border-[#FFE135]'
                 }`}
               >
-                Diskusi ({reportsWithComments.length})
+                DISKUSI ({reportsWithComments.length})
               </button>
             </div>
           </div>
 
-          {rightOpsTab === 'kondisi' ? (
-            <div className="space-y-4 flex-1 flex flex-col justify-center">
-              {kondisiProgressItems.map((row) => {
-                const pct = totalAlkes > 0 ? Math.round((row.count / totalAlkes) * 100) : 0;
-                return (
-                  <div key={row.label} className="space-y-1.5">
-                    <div className="flex items-center justify-between text-xs">
-                      <span className={`flex items-center gap-2 font-medium ${isLight ? 'text-slate-700' : 'text-zinc-200'}`}>
-                        <span className={`h-2 w-2 rounded-full ${row.dot}`} />
-                        {row.label}
-                      </span>
-                      <span className={`font-mono font-semibold tabular-nums ${isLight ? 'text-slate-900' : 'text-white'}`}>
-                        {row.count} unit ({pct}%)
-                      </span>
-                    </div>
-                    <div className={`h-2 w-full overflow-hidden rounded-full ${isLight ? 'bg-slate-100' : 'bg-white/[0.06]'}`}>
-                      <motion.div
-                        initial={{ width: 0 }}
-                        animate={{ width: `${pct}%` }}
-                        transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-                        className={`h-full rounded-full bg-gradient-to-r ${row.color}`}
-                      />
-                    </div>
-                  </div>
-                );
-              })}
-
-              <div className={`pt-2 flex items-center justify-between text-xs border-t ${isLight ? 'border-slate-200' : 'border-white/10'}`}>
-                <span className="text-zinc-400">
-                  Lihat daftar lengkap seluruh {totalRuanganCount} ruangan
-                </span>
-                <button
-                  type="button"
-                  onClick={() => handleNav('inventaris')}
-                  className="font-semibold text-orange-500 hover:text-orange-400 flex items-center gap-1 cursor-pointer"
-                >
-                  <span>Buka Inventaris</span>
-                  <ChevronRight className="h-3.5 w-3.5" />
-                </button>
-              </div>
-            </div>
-          ) : reportsWithComments.length === 0 ? (
-            <div className="flex-1 flex flex-col items-center justify-center py-8 text-center">
-              <MessageSquare className="h-9 w-9 text-zinc-500 mb-2 opacity-60" />
-              <p className={`text-sm font-semibold ${isLight ? 'text-slate-800' : 'text-zinc-200'}`}>
-                Belum Ada Percakapan Thread Aktif
-              </p>
-              <p className="text-xs text-zinc-500 mt-0.5 max-w-sm">
-                Buka menu Form Perbaikan untuk memulai diskusi penanganan kerusakan alat.
-              </p>
-            </div>
-          ) : (
-            <div className={`divide-y ${isLight ? 'divide-slate-200' : 'divide-white/[0.07]'}`}>
-              {reportsWithComments.slice(0, 4).map((item) => {
-                const lastComment = item.comments?.[item.comments.length - 1];
-                return (
-                  <div
-                    key={item.id}
-                    onClick={() => {
-                      if (onOpenPerbaikanThread) onOpenPerbaikanThread(item);
-                      else handleNav('perbaikan');
-                    }}
-                    className="py-2.5 first:pt-0 last:pb-0 cursor-pointer group flex items-center justify-between gap-3"
-                  >
-                    <div className="min-w-0 flex-1">
-                      <div className="flex items-center gap-2 text-xs text-zinc-400">
-                        <span className="font-mono font-semibold text-orange-400">{item.nomorSpk}</span>
-                        <span aria-hidden="true">·</span>
-                        <span
-                          className={`inventaris-room-badge keep-white inline-flex items-center rounded-md border px-1.5 py-0.5 text-[10px] font-black uppercase text-white ${getRoomColorPreset(item.ruangan, ruanganList).badgeClass}`}
-                        >
-                          {item.ruangan}
+          <div className="p-4 sm:p-5 flex-1 flex flex-col">
+            {rightOpsTab === 'kondisi' ? (
+              <div className="space-y-3 flex-1 flex flex-col justify-center">
+                {kondisiProgressItems.map((row) => {
+                  const pct = totalAlkes > 0 ? Math.round((row.count / totalAlkes) * 100) : 0;
+                  return (
+                    <div
+                      key={row.label}
+                      className={`rounded-sm border-2 p-2.5 space-y-1.5 ${
+                        isLight ? 'border-black bg-[#FBFBF8]' : 'border-white/25 bg-zinc-900'
+                      }`}
+                    >
+                      <div className="flex items-center justify-between text-xs">
+                        <span className={`flex items-center gap-2 font-mono font-extrabold uppercase text-[11px] ${isLight ? 'text-black' : 'text-white'}`}>
+                          <span className={`h-3.5 w-3.5 shrink-0 border-2 border-black ${row.swatch}`} />
+                          {row.label}
                         </span>
-                        <span aria-hidden="true">·</span>
-                        <span className="tabular-nums">{item.comments?.length || 0} pesan</span>
+                        <span className={`font-mono font-black tabular-nums ${isLight ? 'text-black' : 'text-[#FFE135]'}`}>
+                          {row.count} UNIT ({pct}%)
+                        </span>
                       </div>
-                      <p className={`text-sm font-semibold truncate group-hover:text-orange-400 transition-colors ${isLight ? 'text-slate-900' : 'text-white'}`}>
-                        {item.namaAlat}
-                      </p>
-                      {lastComment && (
-                        <p className="text-xs text-zinc-400 truncate mt-0.5">
-                          <span className="font-medium text-zinc-300">{lastComment.senderName}:</span> &ldquo;{lastComment.message}&rdquo;
-                        </p>
-                      )}
+                      <div className={`h-2.5 w-full overflow-hidden border border-black ${isLight ? 'bg-white' : 'bg-zinc-800'}`}>
+                        <motion.div
+                          initial={{ width: 0 }}
+                          animate={{ width: `${pct}%` }}
+                          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+                          className="h-full"
+                          style={{ backgroundColor: row.colorHex }}
+                        />
+                      </div>
                     </div>
-                    <ChevronRight className="h-4 w-4 shrink-0 text-zinc-500 group-hover:text-orange-400 transition-colors" />
-                  </div>
-                );
-              })}
-            </div>
-          )}
+                  );
+                })}
+
+                <div className={`pt-2 flex items-center justify-between text-xs border-t-2 ${isLight ? 'border-black' : 'border-white/20'}`}>
+                  <span className="font-mono text-[11px] font-bold text-zinc-600 dark:text-zinc-300">
+                    TOTAL {totalRuanganCount} RUANGAN TERDAFTAR
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => handleNav('inventaris')}
+                    className="font-mono text-xs font-black uppercase text-black dark:text-[#FFE135] hover:underline flex items-center gap-1 cursor-pointer"
+                  >
+                    <span>BUKA INVENTARIS</span>
+                    <ChevronRight className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+              </div>
+            ) : reportsWithComments.length === 0 ? (
+              <div className="flex-1 flex flex-col items-center justify-center py-8 text-center">
+                <MessageSquare className="h-9 w-9 text-zinc-500 mb-2" />
+                <p className={`text-sm font-black uppercase ${isLight ? 'text-black' : 'text-white'}`}>
+                  Belum Ada Percakapan Thread Aktif
+                </p>
+                <p className="text-xs text-zinc-600 dark:text-zinc-400 mt-0.5 max-w-sm">
+                  Buka menu Form Perbaikan untuk memulai diskusi penanganan kerusakan alat.
+                </p>
+              </div>
+            ) : (
+              <div className="space-y-2.5">
+                {reportsWithComments.slice(0, 4).map((item) => {
+                  const lastComment = item.comments?.[item.comments.length - 1];
+                  return (
+                    <div
+                      key={item.id}
+                      onClick={() => {
+                        if (onOpenPerbaikanThread) onOpenPerbaikanThread(item);
+                        else handleNav('perbaikan');
+                      }}
+                      className={`rounded-sm border-2 p-2.5 cursor-pointer group flex items-center justify-between gap-3 transition-colors ${
+                        isLight
+                          ? 'border-black bg-[#FBFBF8] hover:bg-[#FFE135]'
+                          : 'border-white/25 bg-zinc-900 hover:border-[#FFE135]'
+                      }`}
+                    >
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center gap-2 text-xs">
+                          <span className="font-mono font-black text-black dark:text-[#FFE135]">{item.nomorSpk}</span>
+                          <span aria-hidden="true">·</span>
+                          <span
+                            className={`inventaris-room-badge keep-white inline-flex items-center rounded-sm border px-1.5 py-0.5 text-[10px] font-black uppercase text-white ${getRoomColorPreset(item.ruangan, ruanganList).badgeClass}`}
+                          >
+                            {item.ruangan}
+                          </span>
+                          <span aria-hidden="true">·</span>
+                          <span className="font-mono text-[11px] font-bold tabular-nums">{item.comments?.length || 0} pesan</span>
+                        </div>
+                        <p className={`text-sm font-black truncate ${isLight ? 'text-black' : 'text-white'}`}>
+                          {item.namaAlat}
+                        </p>
+                        {lastComment && (
+                          <p className="text-xs text-zinc-600 dark:text-zinc-300 truncate mt-0.5">
+                            <span className="font-bold">{lastComment.senderName}:</span> &ldquo;{lastComment.message}&rdquo;
+                          </p>
+                        )}
+                      </div>
+                      <ChevronRight className="h-4 w-4 shrink-0 text-black dark:text-white" />
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </div>
         </div>
       </div>
 
       {/* Row 3.5: Permintaan Barang Mendesak Summary & Quick Access */}
-      <div id="section-dashboard-permintaan-barang" className="v32-glass-card rounded-2xl p-5 sm:p-6">
-        <div
-          className={`flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b pb-4 mb-4 ${
-            isLight ? 'border-slate-200' : 'border-white/10'
-          }`}
-        >
-          <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-orange-500 to-amber-600 text-white shadow-md keep-white">
-              <ClipboardList className="h-5 w-5" />
-            </div>
-            <div>
-              <h2 className={`text-base font-bold tracking-tight ${isLight ? 'text-slate-900' : 'text-white'}`}>
-                Permintaan Kebutuhan Barang / Alkes / Obat (Mendesak)
+      <div id="section-dashboard-permintaan-barang" className="v32-glass-card overflow-hidden">
+        <div className="nb-panel-header px-4 sm:px-5 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <span className="h-3 w-3 shrink-0 bg-[#A78BFA] inline-block" aria-hidden="true" />
+            <div className="min-w-0">
+              <h2 className="font-mono text-xs sm:text-sm font-black uppercase tracking-wider truncate">
+                PERMINTAAN BARANG / ALKES / OBAT (MENDESAK)
               </h2>
-              <p className={`text-xs mt-0.5 ${isLight ? 'text-slate-500' : 'text-zinc-400'}`}>
-                Usulan kebutuhan mendesak ruangan & instalasi · {permintaanStats.menunggu} menunggu verifikasi
-              </p>
             </div>
           </div>
 
@@ -1339,27 +1340,24 @@ export const Dashboard: React.FC<DashboardProps> = ({
                   ? onOpenNewPermintaanModal()
                   : handleNav('permintaanBarang')
               }
-              className="v32-accent-btn keep-white flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-orange-600 to-amber-600 px-3.5 py-2 text-xs font-semibold text-white shadow-sm hover:from-orange-500 hover:to-amber-500 transition-all whitespace-nowrap cursor-pointer"
+              className="nb-btn-yellow flex items-center gap-1.5 px-3 py-1.5 font-mono text-[11px] uppercase whitespace-nowrap cursor-pointer"
             >
-              <Plus className="h-3.5 w-3.5" />
-              <span>Buat Permintaan</span>
+              <Plus className="h-3.5 w-3.5 text-black" />
+              <span>BUAT PERMINTAAN</span>
             </button>
 
             <button
               id="btn-dashboard-lihat-permintaan"
               type="button"
               onClick={() => handleNav('permintaanBarang')}
-              className={`flex items-center gap-1 rounded-xl border px-3 py-2 text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
-                isLight
-                  ? 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
-                  : 'border-white/10 bg-white/[0.04] text-zinc-200 hover:bg-white/[0.08]'
-              }`}
+              className="flex items-center gap-1 rounded-sm border border-white/30 bg-zinc-900 px-3 py-1.5 font-mono text-[11px] font-bold uppercase text-white hover:border-[#FFE135] transition-colors whitespace-nowrap cursor-pointer"
             >
-              <span>Buka Menu Permintaan</span>
+              <span>BUKA MENU</span>
               <ChevronRight className="h-3.5 w-3.5" />
             </button>
           </div>
         </div>
+        <div className="p-4 sm:p-5">
 
         {/* 4 Summary Metrics Strip */}
         <div
@@ -1484,37 +1482,27 @@ export const Dashboard: React.FC<DashboardProps> = ({
             })}
           </div>
         )}
+        </div>
       </div>
 
       {/* Row 4 (Admin & Teknisi): Laporan Kinerja Bulanan IPSRS */}
       {isAdminOrTeknisi && (
-        <div id="section-laporan-bulanan" className="v32-glass-card rounded-2xl p-5 sm:p-6">
-          {/* Header & Period Controls */}
-          <div className={`flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b pb-5 mb-5 ${isLight ? 'border-slate-200' : 'border-white/10'}`}>
-            <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-orange-500 to-amber-600 text-white shadow-md keep-white">
-                <FileSpreadsheet className="h-5 w-5" />
-              </div>
-              <div>
-                <h2 className={`text-base sm:text-lg font-bold tracking-tight ${isLight ? 'text-slate-900' : 'text-white'}`}>
-                  Laporan Kinerja Bulanan IPSRS
-                </h2>
-                <p className={`text-xs mt-0.5 ${isLight ? 'text-slate-500' : 'text-zinc-400'}`}>
-                  Rekap perbaikan SPK dan pemeliharaan berkala PPM · Periode {namaBulanLabel}
-                </p>
-              </div>
+        <div id="section-laporan-bulanan" className="v32-glass-card overflow-hidden">
+          {/* Solid Black Panel Header */}
+          <div className="nb-panel-header px-4 sm:px-5 py-3 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <span className="h-3 w-3 shrink-0 bg-[#FFE135] inline-block" aria-hidden="true" />
+              <h2 className="font-mono text-xs sm:text-sm font-black uppercase tracking-wider truncate">
+                LAPORAN KINERJA BULANAN IPSRS / {namaBulanLabel.toUpperCase()}
+              </h2>
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
-              <div
-                className={`flex items-center rounded-xl border p-1 ${
-                  isLight ? 'border-slate-200 bg-slate-50' : 'border-white/10 bg-white/[0.04]'
-                }`}
-              >
+              <div className="flex items-center rounded-sm border border-white/40 bg-zinc-900 p-0.5 text-white">
                 <button
                   type="button"
                   onClick={handlePrevMonth}
-                  className={`rounded-lg px-2.5 py-1 text-xs font-bold cursor-pointer ${isLight ? 'hover:bg-slate-200' : 'hover:bg-white/10'}`}
+                  className="rounded-sm px-2.5 py-1 text-xs font-bold text-white hover:bg-[#FFE135] hover:text-black cursor-pointer"
                   title="Bulan Sebelumnya"
                 >
                   ◀
@@ -1522,10 +1510,10 @@ export const Dashboard: React.FC<DashboardProps> = ({
                 <select
                   value={selMonth}
                   onChange={(e) => setSelectedMonth(`${selYear}-${e.target.value}`)}
-                  className="bg-transparent py-1 px-2 text-xs font-semibold focus:outline-none cursor-pointer"
+                  className="bg-white text-black rounded-sm py-1 px-2 text-xs font-bold focus:outline-none cursor-pointer mx-0.5"
                 >
                   {NAMA_BULAN.map((b) => (
-                    <option key={b.value} value={b.value} className={isLight ? 'bg-white text-black' : 'bg-zinc-900 text-white'}>
+                    <option key={b.value} value={b.value} className="bg-white text-black">
                       {b.label}
                     </option>
                   ))}
@@ -1533,10 +1521,10 @@ export const Dashboard: React.FC<DashboardProps> = ({
                 <select
                   value={selYear}
                   onChange={(e) => setSelectedMonth(`${e.target.value}-${selMonth}`)}
-                  className="bg-transparent py-1 px-2 text-xs font-semibold focus:outline-none cursor-pointer"
+                  className="bg-white text-black rounded-sm py-1 px-2 text-xs font-bold focus:outline-none cursor-pointer mx-0.5"
                 >
                   {availableYears.map((y) => (
-                    <option key={y} value={y} className={isLight ? 'bg-white text-black' : 'bg-zinc-900 text-white'}>
+                    <option key={y} value={y} className="bg-white text-black">
                       {y}
                     </option>
                   ))}
@@ -1544,7 +1532,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
                 <button
                   type="button"
                   onClick={handleNextMonth}
-                  className={`rounded-lg px-2.5 py-1 text-xs font-bold cursor-pointer ${isLight ? 'hover:bg-slate-200' : 'hover:bg-white/10'}`}
+                  className="rounded-sm px-2.5 py-1 text-xs font-bold text-white hover:bg-[#FFE135] hover:text-black cursor-pointer"
                   title="Bulan Berikutnya"
                 >
                   ▶
@@ -1554,42 +1542,38 @@ export const Dashboard: React.FC<DashboardProps> = ({
               <button
                 type="button"
                 onClick={handleJumpToCurrentMonth}
-                className={`rounded-xl border px-3 py-2 text-xs font-semibold transition-all cursor-pointer ${
+                className={`rounded-sm border px-2.5 py-1.5 font-mono text-[11px] font-black uppercase transition-all cursor-pointer ${
                   isCurrentMonthSelected
-                    ? 'border-orange-500/50 bg-orange-500/15 text-orange-400'
-                    : isLight
-                    ? 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
-                    : 'border-white/10 bg-white/[0.04] text-zinc-300 hover:bg-white/[0.08]'
+                    ? 'nb-panel-pill-active bg-white text-black border-white'
+                    : 'bg-zinc-900 text-white border-white/30 hover:border-[#FFE135]'
                 }`}
               >
-                Bulan Ini
+                BULAN INI
               </button>
 
               <button
                 type="button"
                 id="btn-print-laporan-bulanan"
                 onClick={handlePrintMonthlyPdf}
-                className="v32-accent-btn keep-white flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-orange-600 to-amber-600 px-3.5 py-2 text-xs font-semibold text-white shadow-sm hover:from-orange-500 hover:to-amber-500 transition-all cursor-pointer"
+                className="nb-btn-yellow flex items-center gap-1.5 px-3 py-1.5 font-mono text-[11px] uppercase cursor-pointer"
               >
-                <Printer className="h-3.5 w-3.5" />
-                <span>Cetak PDF</span>
+                <Printer className="h-3.5 w-3.5 text-black" />
+                <span>CETAK PDF</span>
               </button>
 
               <button
                 type="button"
                 id="btn-export-csv-bulanan"
                 onClick={handleExportMonthlyCsv}
-                className={`flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold transition-all cursor-pointer ${
-                  isLight
-                    ? 'border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100'
-                    : 'border-emerald-500/25 bg-emerald-500/10 text-emerald-300 hover:bg-emerald-500/20'
-                }`}
+                className="flex items-center gap-1.5 rounded-sm border border-[#4DEEEA] bg-[#4DEEEA] px-3 py-1.5 font-mono text-[11px] font-black uppercase text-black hover:bg-cyan-300 transition-all cursor-pointer"
               >
-                <Download className="h-3.5 w-3.5" />
-                <span>Export CSV</span>
+                <Download className="h-3.5 w-3.5 text-black" />
+                <span className="text-black">EXPORT CSV</span>
               </button>
             </div>
           </div>
+
+          <div className="p-4 sm:p-5">
 
           {/* 4 Clean Monthly Summary Strip (Hairline grid, no nested card clutter) */}
           <div
@@ -1969,6 +1953,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
               </div>
             )
           )}
+          </div>
         </div>
       )}
     </div>

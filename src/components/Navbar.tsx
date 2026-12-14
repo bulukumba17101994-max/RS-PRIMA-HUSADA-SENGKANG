@@ -11,6 +11,7 @@ import {
   RefreshCw,
 } from 'lucide-react';
 import { Teknisi, NotificationItem, TabMenuType } from '../types';
+import { TypewriterText } from './TypewriterText';
 
 interface NavbarProps {
   activeTab: TabMenuType;
@@ -29,13 +30,13 @@ interface NavbarProps {
 }
 
 const TAB_TITLES: Record<TabMenuType, string> = {
-  dashboard: 'Ringkasan Operasional & Kesiapan Alat',
-  inventaris: 'Database Inventaris Alat Kesehatan',
-  pemeliharaan: 'Jadwal & Riwayat Pemeliharaan Berkala (PPM)',
-  perbaikan: 'Formulir & Tindak Lanjut Perbaikan Alkes',
-  permintaanBarang: 'Formulir Permintaan Kebutuhan Barang / Alkes (Mendesak)',
-  beritaAcara: 'Arsip Berita Acara Penarikan Alat (BAP)',
-  aiChat: 'Konsultasi Teknis AI Elektromedis',
+  dashboard: 'RINGKASAN OPERASIONAL & KESIAPAN ALAT',
+  inventaris: 'DATABASE INVENTARIS ALAT KESEHATAN',
+  pemeliharaan: 'JADWAL & RIWAYAT PEMELIHARAAN (PPM)',
+  perbaikan: 'FORMULIR & TINDAK LANJUT PERBAIKAN',
+  permintaanBarang: 'PERMINTAAN BARANG / ALKES MENDESAK',
+  beritaAcara: 'ARSIP BERITA ACARA PENARIKAN (BAP)',
+  aiChat: 'KONSULTASI TEKNIS AI ELEKTROMEDIS',
 };
 
 export const Navbar: React.FC<NavbarProps> = ({
@@ -48,7 +49,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   notifications = [],
   onOpenNotifications,
   isSyncing = false,
-  theme = 'dark',
+  theme = 'light',
   toggleTheme,
   onOpenMobileMenu,
   onQuickSearch,
@@ -61,8 +62,8 @@ export const Navbar: React.FC<NavbarProps> = ({
   const isLight = theme === 'light';
   const firstName =
     currentTeknisi.username === 'user'
-      ? 'Petugas Ruangan'
-      : currentTeknisi.namaLengkap.split(' ')[0];
+      ? 'PETUGAS'
+      : currentTeknisi.namaLengkap.split(' ')[0].toUpperCase();
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -75,66 +76,74 @@ export const Navbar: React.FC<NavbarProps> = ({
     }
   };
 
+  const todayFormatted = new Date()
+    .toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' })
+    .toUpperCase();
+
   return (
     <header className="sticky top-3 z-40 w-full">
-      <div className="v32-glass-card rounded-2xl px-4 sm:px-5 py-2.5 sm:py-3">
-        <div className="flex items-center justify-between gap-4">
-          {/* Zone 1: Mobile Menu Trigger + Greeting & Context */}
-          <div className="flex items-center gap-3 min-w-0">
+      <div className="nb-yellow-bar px-3.5 sm:px-5 py-3">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-4">
+          {/* Zone 1: Mobile Menu Trigger + Neo-Brutalist Greeting & Black Highlight Badge */}
+          <div className="flex items-center gap-3 min-w-0 w-full sm:w-auto sm:flex-1">
             {onOpenMobileMenu && (
               <button
                 id="btn-mobile-sidebar-toggle"
                 type="button"
                 onClick={onOpenMobileMenu}
                 aria-label="Buka Menu Navigasi"
-                className={`flex lg:hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl border transition-colors cursor-pointer ${
-                  isLight
-                    ? 'border-slate-200 bg-slate-100 text-slate-800 hover:bg-slate-200'
-                    : 'border-white/10 bg-white/5 text-white hover:bg-white/10'
-                }`}
+                className="flex lg:hidden h-10 w-10 shrink-0 items-center justify-center rounded-sm border-2 border-black bg-white text-black shadow-[3px_3px_0_#000] hover:bg-zinc-100 transition-colors cursor-pointer"
               >
                 <Menu className="h-5 w-5" />
               </button>
             )}
 
-            <div className="min-w-0">
-              <h1
-                className={`text-sm sm:text-base font-bold tracking-tight truncate ${
-                  isLight ? 'text-slate-900' : 'text-white'
-                }`}
-              >
-                Hi, {firstName}. Selamat datang kembali
-              </h1>
+            <div className="min-w-0 flex-1">
               <p
-                className={`text-[11px] sm:text-xs truncate ${
-                  isLight ? 'text-slate-500' : 'text-zinc-400'
+                className={`font-mono text-[10px] font-extrabold uppercase tracking-widest truncate ${
+                  isLight ? 'text-black' : 'text-[#FFE135]'
                 }`}
               >
-                {TAB_TITLES[activeTab]}
+                CONTROL ROOM · {todayFormatted}
               </p>
+              <div className="mt-0.5 flex flex-wrap items-center gap-1.5 sm:gap-2">
+                <h1
+                  className={`text-sm sm:text-lg font-black uppercase tracking-wide ${
+                    isLight ? 'text-black' : 'text-white'
+                  }`}
+                >
+                  <TypewriterText
+                    text={`HAI, ${firstName}`}
+                    speedMs={38}
+                    cursorClassName={isLight ? 'bg-black' : 'bg-[#FFE135]'}
+                    keepCursorOnComplete={false}
+                  />
+                </h1>
+                <span className="nb-black-highlight inline-flex items-center px-2 py-0.5 text-[10px] sm:text-xs font-mono font-black uppercase tracking-wide border border-black max-w-full">
+                  <TypewriterText
+                    text={TAB_TITLES[activeTab]}
+                    speedMs={24}
+                    delayMs={180}
+                    cursorClassName="bg-[#FFE135]"
+                    keepCursorOnComplete={true}
+                  />
+                </span>
+              </div>
             </div>
           </div>
 
-          {/* Zone 2 & 3: Quick Search + Compact Utility Actions + Profile */}
-          <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
-            {/* Functional Quick Search (Jumps to Inventaris with Filter) */}
-            <form onSubmit={handleSearchSubmit} className="hidden md:flex relative w-52 lg:w-64">
-              <Search
-                className={`pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 ${
-                  isLight ? 'text-slate-400' : 'text-zinc-400'
-                }`}
-              />
+          {/* Zone 2 & 3: Search + Crisp Square Utility Actions + Profile */}
+          <div className="flex items-center justify-end gap-2 sm:gap-2.5 shrink-0 w-full sm:w-auto">
+            {/* Functional Quick Search */}
+            <form onSubmit={handleSearchSubmit} className="hidden md:flex relative w-48 lg:w-60">
+              <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-black" />
               <input
                 id="input-header-quick-search"
                 type="text"
                 value={quickQuery}
                 onChange={(e) => setQuickQuery(e.target.value)}
-                placeholder="Cari alat, ruangan, SN..."
-                className={`w-full rounded-xl border py-2 pl-8 pr-3 text-xs transition-colors focus:outline-none ${
-                  isLight
-                    ? 'border-slate-200 bg-slate-50 text-slate-900 placeholder-slate-400 focus:border-orange-500 focus:bg-white'
-                    : 'border-white/10 bg-white/[0.04] text-white placeholder-zinc-500 focus:border-orange-500/60 focus:bg-white/[0.07]'
-                }`}
+                placeholder="CARI ALAT, RUANG, SN..."
+                className="w-full rounded-sm border-2 border-black bg-white py-1.5 pl-8 pr-3 font-mono text-[11px] font-bold uppercase text-black placeholder-zinc-500 shadow-[3px_3px_0_#000] focus:outline-none"
               />
             </form>
 
@@ -144,14 +153,10 @@ export const Navbar: React.FC<NavbarProps> = ({
               type="button"
               onClick={onOpenQrScanner}
               title="Pindai QR / Barcode Alkes"
-              className={`hidden sm:flex h-9 items-center gap-1.5 rounded-xl border px-3 text-xs font-semibold transition-all whitespace-nowrap shrink-0 cursor-pointer ${
-                isLight
-                  ? 'border-orange-200 bg-orange-50 text-orange-700 hover:bg-orange-100'
-                  : 'border-orange-500/25 bg-orange-500/10 text-orange-300 hover:bg-orange-500/20'
-              }`}
+              className="hidden sm:flex h-9 items-center gap-1.5 rounded-sm border-2 border-black bg-white px-3 font-mono text-[11px] font-extrabold uppercase text-black shadow-[3px_3px_0_#000] hover:bg-[#4DEEEA] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
-              <QrCode className="h-3.5 w-3.5" />
-              <span className="hidden xl:inline">Scan QR</span>
+              <QrCode className="h-3.5 w-3.5 text-black" />
+              <span className="hidden xl:inline text-black">SCAN QR</span>
             </button>
 
             {/* Quick Sync Button */}
@@ -160,22 +165,12 @@ export const Navbar: React.FC<NavbarProps> = ({
               type="button"
               onClick={onOpenSyncModal}
               title="Sinkronisasi Google Spreadsheet & Multi-Device"
-              className={`flex h-9 w-9 sm:w-auto sm:px-3 items-center justify-center gap-1.5 rounded-xl border text-xs font-semibold transition-all whitespace-nowrap shrink-0 cursor-pointer ${
-                isSyncing
-                  ? isLight
-                    ? 'border-emerald-400 bg-emerald-50 text-emerald-700'
-                    : 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300'
-                  : isLight
-                  ? 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100'
-                  : 'border-white/10 bg-white/[0.04] text-zinc-300 hover:bg-white/[0.08] hover:text-white'
+              className={`flex h-9 w-9 sm:w-auto sm:px-3 items-center justify-center gap-1.5 rounded-sm border-2 border-black font-mono text-[11px] font-extrabold uppercase text-black shadow-[3px_3px_0_#000] transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                isSyncing ? 'bg-[#4DEEEA]' : 'bg-white hover:bg-[#4DEEEA]'
               }`}
             >
-              <RefreshCw
-                className={`h-3.5 w-3.5 ${
-                  isSyncing ? 'animate-spin text-emerald-500' : 'text-emerald-500'
-                }`}
-              />
-              <span className="hidden xl:inline">Sinkron</span>
+              <RefreshCw className={`h-3.5 w-3.5 text-black ${isSyncing ? 'animate-spin' : ''}`} />
+              <span className="hidden xl:inline text-black">SINKRON</span>
             </button>
 
             {/* Theme Toggle (Light / Dark) */}
@@ -185,13 +180,9 @@ export const Navbar: React.FC<NavbarProps> = ({
                 type="button"
                 onClick={toggleTheme}
                 title={isLight ? 'Beralih ke Mode Gelap' : 'Beralih ke Mode Terang'}
-                className={`flex h-9 w-9 items-center justify-center rounded-xl border transition-all shrink-0 cursor-pointer ${
-                  isLight
-                    ? 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100'
-                    : 'border-white/10 bg-white/[0.04] text-amber-300 hover:bg-white/[0.08]'
-                }`}
+                className="flex h-9 w-9 items-center justify-center rounded-sm border-2 border-black bg-white text-black shadow-[3px_3px_0_#000] hover:bg-[#A78BFA] transition-colors shrink-0 cursor-pointer"
               >
-                {isLight ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
+                {isLight ? <Moon className="h-4 w-4 text-black" /> : <Sun className="h-4 w-4 text-black" />}
               </button>
             )}
 
@@ -206,15 +197,11 @@ export const Navbar: React.FC<NavbarProps> = ({
                   if (onOpenNotifications) onOpenNotifications();
                 }}
                 title="Notifikasi & Peringatan Sistem"
-                className={`relative flex h-9 w-9 items-center justify-center rounded-xl border transition-all shrink-0 cursor-pointer ${
-                  isLight
-                    ? 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100'
-                    : 'border-white/10 bg-white/[0.04] text-zinc-300 hover:bg-white/[0.08] hover:text-white'
-                }`}
+                className="relative flex h-9 w-9 items-center justify-center rounded-sm border-2 border-black bg-white text-black shadow-[3px_3px_0_#000] hover:bg-[#FF5CA8] transition-colors shrink-0 cursor-pointer"
               >
-                <Bell className="h-4 w-4" />
+                <Bell className="h-4 w-4 text-black" />
                 {unreadCount > 0 && (
-                  <span className="absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-orange-600 px-1 text-[10px] font-bold text-white tabular-nums">
+                  <span className="absolute -top-1.5 -right-1.5 flex h-4 min-w-4 items-center justify-center rounded-sm border border-black bg-[#FF5CA8] px-1 font-mono text-[10px] font-black text-black tabular-nums">
                     {unreadCount}
                   </span>
                 )}
@@ -224,22 +211,20 @@ export const Navbar: React.FC<NavbarProps> = ({
               {showNotifMenu && (
                 <div
                   id="notifications-dropdown-menu"
-                  className={`absolute right-0 mt-2 w-80 sm:w-96 origin-top-right rounded-2xl border p-3 shadow-2xl z-50 ${
-                    isLight
-                      ? 'border-slate-200 bg-white text-slate-900 shadow-slate-400/20'
-                      : 'border-white/10 bg-[#171210]/95 text-white backdrop-blur-xl'
+                  className={`absolute right-0 mt-2 w-80 sm:w-96 origin-top-right rounded-sm border-[2.5px] border-black p-3 shadow-[6px_6px_0_#000] z-50 ${
+                    isLight ? 'bg-white text-black' : 'bg-zinc-900 text-white border-[#FFE135]'
                   }`}
                 >
                   <div
-                    className={`flex items-center justify-between border-b pb-2 mb-2 ${
-                      isLight ? 'border-slate-200' : 'border-white/10'
+                    className={`flex items-center justify-between border-b-2 pb-2 mb-2 ${
+                      isLight ? 'border-black' : 'border-white/20'
                     }`}
                   >
                     <div className="flex items-center gap-1.5">
-                      <Bell className="h-4 w-4 text-orange-500" />
-                      <span className="text-xs font-bold">Pusat Notifikasi</span>
+                      <Bell className="h-4 w-4 text-black dark:text-[#FFE135]" />
+                      <span className="font-mono text-xs font-black uppercase">PUSAT NOTIFIKASI</span>
                     </div>
-                    <span className="text-[11px] font-mono text-zinc-400 tabular-nums">
+                    <span className="text-[11px] font-mono font-bold text-zinc-600 dark:text-zinc-300 tabular-nums">
                       {notifications.length} riwayat
                     </span>
                   </div>
@@ -253,34 +238,28 @@ export const Navbar: React.FC<NavbarProps> = ({
                       notifications.map((n) => (
                         <div
                           key={n.id}
-                          className={`rounded-xl border p-2.5 text-xs ${
+                          className={`rounded-sm border-2 border-black p-2.5 text-xs ${
                             n.type === 'perbaikan'
-                              ? isLight
-                                ? 'border-orange-200 bg-orange-50 text-orange-950'
-                                : 'border-orange-500/30 bg-orange-950/30 text-orange-200'
+                              ? 'bg-[#FFE135] text-black'
                               : n.type === 'penarikan_bap'
-                              ? isLight
-                                ? 'border-red-200 bg-red-50 text-red-950'
-                                : 'border-red-500/30 bg-red-950/30 text-red-200'
+                              ? 'bg-[#FF5CA8] text-black'
                               : n.type === 'sync'
-                              ? isLight
-                                ? 'border-emerald-200 bg-emerald-50 text-emerald-950'
-                                : 'border-emerald-500/30 bg-emerald-950/30 text-emerald-200'
+                              ? 'bg-[#4DEEEA] text-black'
                               : isLight
-                              ? 'border-slate-200 bg-slate-50 text-slate-800'
-                              : 'border-white/10 bg-white/[0.03] text-zinc-300'
+                              ? 'bg-[#FBFBF8] text-black'
+                              : 'bg-zinc-800 text-white'
                           }`}
                         >
-                          <div className="flex items-center justify-between font-semibold text-[11px] mb-1">
+                          <div className="flex items-center justify-between font-bold text-[11px] mb-1">
                             <span className="truncate">{n.title}</span>
-                            <span className="text-[10px] font-mono text-zinc-400 tabular-nums shrink-0 ml-2">
+                            <span className="text-[10px] font-mono tabular-nums shrink-0 ml-2">
                               {new Date(n.timestamp).toLocaleTimeString([], {
                                 hour: '2-digit',
                                 minute: '2-digit',
                               })}
                             </span>
                           </div>
-                          <p className="text-[11px] leading-relaxed opacity-90">{n.message}</p>
+                          <p className="text-[11px] leading-relaxed">{n.message}</p>
                         </div>
                       ))
                     )}
@@ -298,52 +277,42 @@ export const Navbar: React.FC<NavbarProps> = ({
                   setShowProfileMenu(!showProfileMenu);
                   setShowNotifMenu(false);
                 }}
-                className={`flex items-center gap-2 rounded-xl border p-1 pr-2 transition-all text-left cursor-pointer ${
-                  isLight
-                    ? 'border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-800'
-                    : 'border-white/10 bg-white/[0.04] hover:bg-white/[0.08] text-zinc-200'
-                }`}
+                className="flex items-center gap-2 rounded-sm border-2 border-black bg-white p-1 pr-2 text-left text-black shadow-[3px_3px_0_#000] hover:bg-zinc-100 transition-colors cursor-pointer"
               >
-                <div
-                  className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg font-bold text-xs text-white ${currentTeknisi.avatarColor}`}
-                >
-                  {currentTeknisi.namaLengkap.charAt(0)}
+                <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-sm border border-black bg-[#0A0A0A] font-mono font-black text-xs text-[#FFE135]">
+                  {currentTeknisi.namaLengkap.charAt(0).toUpperCase()}
                 </div>
-                <span className="hidden xl:block text-xs font-semibold truncate max-w-[110px]">
+                <span className="hidden xl:block font-mono text-[11px] font-extrabold uppercase text-black truncate max-w-[110px]">
                   {firstName}
                 </span>
-                <ChevronDown className="h-3.5 w-3.5 text-zinc-400" />
+                <ChevronDown className="h-3.5 w-3.5 text-black" />
               </button>
 
               {showProfileMenu && (
                 <div
                   id="profile-dropdown-popup"
-                  className={`absolute right-0 mt-2 w-72 origin-top-right rounded-2xl border p-3.5 shadow-2xl z-50 ${
-                    isLight
-                      ? 'border-slate-200 bg-white text-slate-800 shadow-slate-300/30'
-                      : 'border-white/10 bg-[#171210]/95 text-zinc-100 backdrop-blur-xl'
+                  className={`absolute right-0 mt-2 w-72 origin-top-right rounded-sm border-[2.5px] border-black p-3.5 shadow-[6px_6px_0_#000] z-50 ${
+                    isLight ? 'bg-white text-black' : 'bg-zinc-900 text-white border-[#FFE135]'
                   }`}
                 >
                   <div
-                    className={`border-b pb-3 ${
-                      isLight ? 'border-slate-200' : 'border-white/10'
+                    className={`border-b-2 pb-3 ${
+                      isLight ? 'border-black' : 'border-white/20'
                     }`}
                   >
-                    <p className="text-[11px] font-semibold text-orange-500">
+                    <p className="font-mono text-[10px] font-extrabold uppercase tracking-wider text-zinc-600 dark:text-[#FFE135]">
                       {currentTeknisi.role === 'admin'
-                        ? 'Admin · Teknisi Elektromedis'
-                        : 'Petugas Ruangan'}
+                        ? 'ADMIN · TEKNISI ELEKTROMEDIS'
+                        : 'PETUGAS RUANGAN'}
                     </p>
-                    <p
-                      className={`text-sm font-bold mt-0.5 ${
-                        isLight ? 'text-slate-900' : 'text-white'
-                      }`}
-                    >
+                    <p className="text-sm font-black uppercase mt-0.5">
                       {currentTeknisi.namaLengkap}
                     </p>
-                    <p className="text-[11px] mt-1 text-zinc-400">{currentTeknisi.jabatan}</p>
+                    <p className="text-[11px] mt-1 font-medium text-zinc-600 dark:text-zinc-300">
+                      {currentTeknisi.jabatan}
+                    </p>
                     {currentTeknisi.email && (
-                      <p className="text-[10px] text-orange-400 font-mono mt-1 truncate">
+                      <p className="text-[10px] font-mono font-bold mt-1 truncate">
                         {currentTeknisi.email}
                       </p>
                     )}
@@ -351,28 +320,24 @@ export const Navbar: React.FC<NavbarProps> = ({
 
                   {toggleTheme && (
                     <div
-                      className={`py-2 border-b ${
-                        isLight ? 'border-slate-200' : 'border-white/10'
+                      className={`py-2 border-b-2 ${
+                        isLight ? 'border-black' : 'border-white/20'
                       }`}
                     >
                       <button
                         id="btn-profile-toggle-theme"
                         type="button"
                         onClick={toggleTheme}
-                        className={`flex w-full items-center justify-between rounded-xl px-2.5 py-2 text-xs font-semibold transition-colors cursor-pointer ${
-                          isLight ? 'text-slate-700 hover:bg-slate-100' : 'text-zinc-300 hover:bg-white/5'
+                        className={`flex w-full items-center justify-between rounded-sm px-2.5 py-2 text-xs font-bold transition-colors cursor-pointer ${
+                          isLight ? 'text-black hover:bg-[#FFE135]' : 'text-white hover:bg-white/10'
                         }`}
                       >
                         <span className="flex items-center gap-2">
-                          {isLight ? (
-                            <Sun className="h-4 w-4 text-amber-500" />
-                          ) : (
-                            <Moon className="h-4 w-4 text-orange-400" />
-                          )}
+                          {isLight ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4 text-[#FFE135]" />}
                           <span>Tema Tampilan</span>
                         </span>
-                        <span className="text-[11px] text-zinc-400">
-                          {isLight ? 'Mode Terang' : 'Mode Gelap'}
+                        <span className="font-mono text-[11px] font-bold">
+                          {isLight ? 'TERANG' : 'GELAP'}
                         </span>
                       </button>
                     </div>
@@ -386,10 +351,10 @@ export const Navbar: React.FC<NavbarProps> = ({
                         setShowProfileMenu(false);
                         onLogout();
                       }}
-                      className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold text-red-500 hover:bg-red-500/10 transition-colors cursor-pointer"
+                      className="flex w-full items-center gap-2 rounded-sm border-2 border-black bg-[#FF5CA8] px-3 py-2 font-mono text-xs font-black uppercase text-black shadow-[2px_2px_0_#000] hover:bg-pink-400 transition-colors cursor-pointer"
                     >
-                      <LogOut className="h-4 w-4" />
-                      <span>Keluar (Logout)</span>
+                      <LogOut className="h-4 w-4 text-black" />
+                      <span className="text-black">KELUAR (LOGOUT)</span>
                     </button>
                   </div>
                 </div>

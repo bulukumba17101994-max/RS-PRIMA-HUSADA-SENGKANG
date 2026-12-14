@@ -8,99 +8,273 @@
 }
 
 /* ==========================================================================
-   SIM-ALKES RS PRIMA HUSADA SENGKANG - DASHBOARD V32 GLASS & OBSIDIAN THEME ENGINE
+   SIM-ALKES RS PRIMA HUSADA SENGKANG - NEO-BRUTALIST CONTROL PANEL THEME
    ========================================================================== */
 
 :root,
+html.light {
+  color-scheme: light;
+  --bg-app: #fbfbf8;
+  --bg-card: #ffffff;
+  --border-card: #000000;
+  --text-primary: #000000;
+  --text-secondary: #111111;
+  --text-muted: #404040;
+  --nb-yellow: #ffe135;
+  --nb-cyan: #4deeea;
+  --nb-pink: #ff5ca8;
+  --nb-purple: #a78bfa;
+  --nb-ink: #0a0a0a;
+}
+
 html.dark {
   color-scheme: dark;
-  --bg-app: #0a0807;
-  --bg-card: rgba(255, 255, 255, 0.035);
-  --border-card: rgba(255, 255, 255, 0.08);
+  --bg-app: #101010;
+  --bg-card: #18181b;
+  --border-card: #ffe135;
   --text-primary: #ffffff;
-  --text-secondary: #e4e4e7;
+  --text-secondary: #f4f4f5;
   --text-muted: #a1a1aa;
+}
+
+/* Grid Paper Canvas Background */
+html.light body,
+html.light #root,
+html.light #sim-alkes-app {
+  background-color: #fbfbf8 !important;
+  background-image:
+    linear-gradient(to right, rgba(0, 0, 0, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.055) 1px, transparent 1px) !important;
+  background-size: 28px 28px !important;
+  color: #0a0a0a !important;
+  font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
 }
 
 html.dark body,
 html:not(.light) body,
 html.dark #sim-alkes-app,
 html:not(.light) #sim-alkes-app {
-  background-color: #0a0807;
+  background-color: #101010;
   background-image:
-    radial-gradient(ellipse 65% 45% at 18% 8%, rgba(234, 88, 12, 0.12), transparent 60%),
-    radial-gradient(ellipse 50% 40% at 88% 82%, rgba(245, 158, 11, 0.07), transparent 65%);
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 28px 28px;
   color: #f4f4f5;
   font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
 }
 
-html.light body,
-html.light #sim-alkes-app {
-  font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
-}
-
-/* V32 Signature Glass Card & Sidebar Surfaces */
+/* Core Neo-Brutalist Card Surfaces (Restyling .v32-glass-card across all views) */
 .v32-glass-card {
-  background: rgba(255, 255, 255, 0.035);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.04), 0 12px 32px -12px rgba(0, 0, 0, 0.55);
+  background: #18181b;
+  border: 2px solid rgba(255, 225, 53, 0.5);
+  border-radius: 4px !important;
+  box-shadow: 5px 5px 0 #000000;
 }
 
 html.light .v32-glass-card {
   background: #ffffff;
-  border: 1px solid #e5e7eb;
+  border: 2.5px solid #000000;
+  border-radius: 4px !important;
   backdrop-filter: none;
-  box-shadow: 0 2px 10px -2px rgba(15, 23, 42, 0.05), 0 1px 3px 0 rgba(15, 23, 42, 0.04);
+  box-shadow: 5px 5px 0 #000000;
 }
 
 .v32-glass-card-hover {
-  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), border-color 180ms ease, background-color 180ms ease;
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 140ms ease, background-color 140ms ease;
 }
 
 .v32-glass-card-hover:hover {
-  border-color: rgba(249, 115, 22, 0.35);
-  background: rgba(255, 255, 255, 0.055);
+  transform: translate(-1.5px, -1.5px);
+  box-shadow: 7px 7px 0 #ffe135;
 }
 
 html.light .v32-glass-card-hover:hover {
-  border-color: rgba(234, 88, 12, 0.4);
-  background: #ffffff;
-  box-shadow: 0 8px 24px -6px rgba(15, 23, 42, 0.09);
+  transform: translate(-2px, -2px);
+  box-shadow: 7px 7px 0 #000000;
 }
 
-.v32-sidebar {
-  background: linear-gradient(180deg, #27150e 0%, #140d0a 48%, #21120c 100%);
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.07), 0 24px 48px -12px rgba(0, 0, 0, 0.7);
+/* Neo-Brutalist Colored Surfaces & High-Contrast Header/Tag Helpers */
+.nb-yellow-bar {
+  background: #ffe135 !important;
+  border: 2.5px solid #000000 !important;
+  border-radius: 4px !important;
+  box-shadow: 5px 5px 0 #000000 !important;
+  color: #000000 !important;
 }
 
+html.dark .nb-yellow-bar {
+  background: #18181b !important;
+  border: 2px solid #ffe135 !important;
+  box-shadow: 5px 5px 0 #ffe135 !important;
+  color: #ffffff !important;
+}
+
+.nb-black-strip {
+  background: #0a0a0a !important;
+  border: 2.5px solid #000000 !important;
+  border-radius: 4px !important;
+  box-shadow: 4px 4px 0 #000000 !important;
+  color: #ffffff !important;
+}
+
+.nb-black-strip button.nb-strip-btn-black,
+.nb-black-strip button.nb-strip-btn-black *,
+html.light .nb-black-strip button.nb-strip-btn-black,
+html.light .nb-black-strip button.nb-strip-btn-black * {
+  color: #000000 !important;
+}
+
+.nb-panel-header {
+  background: #0a0a0a !important;
+  color: #ffffff !important;
+  border-bottom: 2.5px solid #000000 !important;
+}
+
+.nb-panel-header h2,
+.nb-panel-header h3,
+.nb-panel-header p {
+  color: #ffffff !important;
+}
+
+.nb-panel-header .nb-text-yellow {
+  color: #ffe135 !important;
+}
+
+html.light .nb-panel-header button:not(.nb-panel-pill-active):not(.nb-btn-yellow):not(.nb-strip-btn-black),
+.nb-panel-header button:not(.nb-panel-pill-active):not(.nb-btn-yellow):not(.nb-strip-btn-black) {
+  background-color: #18181b !important;
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.35) !important;
+}
+
+html.light .nb-panel-header button:not(.nb-panel-pill-active):not(.nb-btn-yellow):not(.nb-strip-btn-black) *,
+.nb-panel-header button:not(.nb-panel-pill-active):not(.nb-btn-yellow):not(.nb-strip-btn-black) * {
+  color: #ffffff !important;
+}
+
+.nb-panel-header .nb-panel-pill-active,
+.nb-panel-header .nb-panel-pill-active *,
+html.light .nb-panel-header .nb-panel-pill-active,
+html.light .nb-panel-header .nb-panel-pill-active * {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+}
+
+.nb-black-highlight,
+html.light .nb-black-highlight {
+  background-color: #000000 !important;
+  color: #ffe135 !important;
+}
+
+.nb-black-highlight *,
+html.light .nb-black-highlight * {
+  color: #ffe135 !important;
+}
+
+.nb-tag-black,
+html.light .nb-tag-black {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  border-radius: 2px !important;
+}
+
+.nb-tag-black *,
+html.light .nb-tag-black * {
+  color: #ffffff !important;
+}
+
+.nb-tag-black .nb-tag-accent,
+html.light .nb-tag-black .nb-tag-accent {
+  color: #ffe135 !important;
+}
+
+.nb-tag-black .nb-tag-green,
+html.light .nb-tag-black .nb-tag-green {
+  color: #4ade80 !important;
+}
+
+.nb-tag-black .nb-tag-pink,
+html.light .nb-tag-black .nb-tag-pink {
+  color: #ff5ca8 !important;
+}
+
+.nb-btn-yellow,
+html.light .nb-btn-yellow {
+  background-color: #ffe135 !important;
+  color: #000000 !important;
+  border: 2px solid #000000 !important;
+  border-radius: 4px !important;
+  box-shadow: 3px 3px 0 #000000 !important;
+  font-weight: 800 !important;
+}
+
+.nb-btn-yellow:hover,
+html.light .nb-btn-yellow:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 #000000 !important;
+  background-color: #ffea61 !important;
+}
+
+.nb-btn-yellow *,
+html.light .nb-btn-yellow * {
+  color: #000000 !important;
+}
+
+/* Neo-Brutalist Pitch-Black Left Sidebar */
+.v32-sidebar,
 html.light .v32-sidebar {
-  background: linear-gradient(180deg, #6b432b 0%, #432818 52%, #5e3922 100%);
-  border: 1px solid rgba(120, 74, 46, 0.45);
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.18), 0 18px 38px -12px rgba(67, 40, 24, 0.35);
+  background: #0a0a0a !important;
+  border: 2.5px solid #000000 !important;
+  border-radius: 4px !important;
+  box-shadow: 5px 5px 0 #000000 !important;
+}
+
+html.dark .v32-sidebar {
+  border-color: rgba(255, 225, 53, 0.55) !important;
+  box-shadow: 5px 5px 0 #000000 !important;
 }
 
 .v32-sidebar * {
-  --tw-ring-offset-color: #140d0a;
+  --tw-ring-offset-color: #0a0a0a;
 }
 
-/* Keep crisp white text inside V32 Sidebar even in Light Mode */
+/* Crisp text inside Pitch-Black Sidebar (excluding active electric yellow button!) */
 html.light .v32-sidebar,
 html.light .v32-sidebar h1,
 html.light .v32-sidebar h2,
 html.light .v32-sidebar h3,
 html.light .v32-sidebar p,
-html.light .v32-sidebar span:not([class*="text-emerald"]):not([class*="text-orange"]):not([class*="text-amber"]),
+html.light .v32-sidebar button:not(.nb-sidebar-active):not(.nb-yellow-badge) span:not([class*="text-emerald"]):not(.nb-sidebar-yellow-text),
 html.light .v32-sidebar strong {
   color: #ffffff !important;
 }
+
 html.light .v32-sidebar .v32-sidebar-muted {
-  color: rgba(255, 255, 255, 0.76) !important;
+  color: #d4d4d8 !important;
 }
+
 html.light .v32-sidebar .v32-sidebar-subtle {
-  color: rgba(255, 255, 255, 0.58) !important;
+  color: #a1a1aa !important;
+}
+
+html.light .v32-sidebar .nb-sidebar-yellow-text,
+.v32-sidebar .nb-sidebar-yellow-text {
+  color: #ffe135 !important;
+}
+
+/* Active Electric Yellow Sidebar Tab ALWAYS keeps solid black ink */
+.v32-sidebar .nb-sidebar-active,
+.v32-sidebar .nb-sidebar-active *,
+html.light .v32-sidebar .nb-sidebar-active,
+html.light .v32-sidebar .nb-sidebar-active * {
+  color: #000000 !important;
+}
+
+.v32-sidebar .nb-yellow-badge,
+.v32-sidebar .nb-yellow-badge *,
+html.light .v32-sidebar .nb-yellow-badge,
+html.light .v32-sidebar .nb-yellow-badge * {
+  color: #000000 !important;
 }
 
 .tabular-nums {
@@ -119,54 +293,39 @@ html:not(.light) h4 {
 }
 
 /* --------------------------------------------------------------------------
-   LIGHT MODE CONFIGURATION - SOLID BLACK TEXT (#000000)
+   LIGHT MODE CONFIGURATION - SOLID BLACK INK (#000000)
    -------------------------------------------------------------------------- */
 html.light {
   color-scheme: light;
-  --bg-app: #f8fafc;
-  --bg-card: #ffffff;
-  --border-card: #e2e8f0;
-  --text-primary: #000000;
-  --text-secondary: #000000;
-  --text-muted: #000000;
 }
 
-html.light body,
-html.light #root,
-html.light #sim-alkes-app {
-  background-color: #f3f4f6 !important;
-  color: #0f172a !important;
+/* Light Mode: Surfaces, Cards, Modals & Dropdown Popups */
+html.light .bg-black:not(button):not(.v32-sidebar):not(.v32-sidebar *):not(.nb-black-strip):not(.nb-panel-header):not(.nb-tag-black):not(.nb-black-highlight):not([class*="bg-red-"]):not([class*="from-red-"]):not(#ekg-monitor-container):not(#ekg-monitor-container *) {
+  background-color: #fbfbf8 !important;
 }
 
-/* --------------------------------------------------------------------------
-   Light Mode: Surfaces, Cards, Modals & Dropdown Popups
-   -------------------------------------------------------------------------- */
-html.light .bg-black:not(button):not([class*="bg-red-"]):not([class*="from-red-"]):not(#ekg-monitor-container):not(#ekg-monitor-container *) {
-  background-color: #f8fafc !important;
-}
-
-html.light .bg-zinc-950:not([class*="text-"]):not(button[class*="bg-red-"]):not([class*="from-red-"]):not(#ekg-monitor-container):not(#ekg-monitor-container *),
-html.light .bg-zinc-950\/95,
-html.light .bg-zinc-950\/90,
-html.light .bg-zinc-950\/80,
-html.light .bg-zinc-900:not([class*="text-"]):not(button[class*="bg-red-"]):not([class*="from-red-"]):not(#ekg-monitor-container):not(#ekg-monitor-container *),
-html.light .bg-zinc-900\/95,
-html.light .bg-zinc-900\/90,
-html.light .bg-zinc-900\/80,
-html.light .bg-zinc-900\/60,
-html.light .bg-zinc-900\/50,
-html.light .bg-zinc-900\/40 {
+html.light .bg-zinc-950:not(.v32-sidebar):not(.v32-sidebar *):not(.nb-black-strip):not(.nb-black-strip *):not(.nb-panel-header):not(.nb-panel-header *):not(.nb-tag-black):not(.keep-white):not(button[class*="bg-red-"]):not([class*="from-red-"]):not(#ekg-monitor-container):not(#ekg-monitor-container *),
+html.light .bg-zinc-950\/95:not(.v32-sidebar):not(.v32-sidebar *):not(.nb-panel-header *),
+html.light .bg-zinc-950\/90:not(.v32-sidebar):not(.v32-sidebar *):not(.nb-panel-header *),
+html.light .bg-zinc-950\/80:not(.v32-sidebar):not(.v32-sidebar *):not(.nb-panel-header *),
+html.light .bg-zinc-900:not(.v32-sidebar):not(.v32-sidebar *):not(.nb-black-strip):not(.nb-black-strip *):not(.nb-panel-header):not(.nb-panel-header *):not(.nb-tag-black):not(.keep-white):not(button[class*="bg-red-"]):not([class*="from-red-"]):not(#ekg-monitor-container):not(#ekg-monitor-container *),
+html.light .bg-zinc-900\/95:not(.v32-sidebar):not(.v32-sidebar *):not(.nb-panel-header *),
+html.light .bg-zinc-900\/90:not(.v32-sidebar):not(.v32-sidebar *):not(.nb-panel-header *),
+html.light .bg-zinc-900\/80:not(.v32-sidebar):not(.v32-sidebar *):not(.nb-panel-header *),
+html.light .bg-zinc-900\/60:not(.v32-sidebar):not(.v32-sidebar *):not(.nb-panel-header *),
+html.light .bg-zinc-900\/50:not(.v32-sidebar):not(.v32-sidebar *):not(.nb-panel-header *),
+html.light .bg-zinc-900\/40:not(.v32-sidebar):not(.v32-sidebar *):not(.nb-panel-header *) {
   background-color: #ffffff !important;
 }
 
-html.light .bg-zinc-800:not(button[class*="bg-red-"]):not([class*="bg-emerald-"]):not([class*="bg-blue-"]):not(#ekg-monitor-container *),
-html.light .bg-zinc-800\/90,
-html.light .bg-zinc-800\/80,
-html.light .bg-zinc-800\/70,
-html.light .bg-zinc-800\/60,
-html.light .bg-zinc-800\/50,
-html.light .bg-zinc-800\/40 {
-  background-color: #f1f5f9 !important;
+html.light .bg-zinc-800:not(.v32-sidebar):not(.v32-sidebar *):not(button[class*="bg-red-"]):not([class*="bg-emerald-"]):not([class*="bg-blue-"]):not(#ekg-monitor-container *),
+html.light .bg-zinc-800\/90:not(.v32-sidebar):not(.v32-sidebar *),
+html.light .bg-zinc-800\/80:not(.v32-sidebar):not(.v32-sidebar *),
+html.light .bg-zinc-800\/70:not(.v32-sidebar):not(.v32-sidebar *),
+html.light .bg-zinc-800\/60:not(.v32-sidebar):not(.v32-sidebar *),
+html.light .bg-zinc-800\/50:not(.v32-sidebar):not(.v32-sidebar *),
+html.light .bg-zinc-800\/40:not(.v32-sidebar):not(.v32-sidebar *) {
+  background-color: #f4f4f0 !important;
 }
 
 html.light .border-zinc-800:not(#ekg-monitor-container *),
@@ -179,7 +338,7 @@ html.light .border-zinc-700\/50,
 html.light .border-zinc-900,
 html.light .divide-zinc-800,
 html.light .divide-zinc-700 {
-  border-color: #e2e8f0 !important;
+  border-color: #000000 !important;
 }
 
 html.light .border-red-950,
@@ -187,48 +346,44 @@ html.light .border-red-950\/80,
 html.light .border-red-900\/60,
 html.light .border-red-900\/50,
 html.light .border-red-900\/40 {
-  border-color: #fecdd3 !important;
+  border-color: #dc2626 !important;
 }
-
-/* --------------------------------------------------------------------------
-   CRITICAL: SOLID BLACK TEXT (#000000) IN LIGHT MODE
-   -------------------------------------------------------------------------- */
 
 /* Rule 1: Solid buttons, hero banners, and dark badges ALWAYS keep white text */
-html.light :is(button[class*="bg-red-"], button[class*="from-red-"], .btn-red, .keep-white, [class*="bg-red-6"], [class*="bg-red-7"], [class*="bg-red-8"]) {
+html.light :is(button.bg-red-600, button.bg-red-700, button.bg-red-800, button[class*="from-red-"], .btn-red, .keep-white, .bg-red-600, .bg-red-700, .bg-red-800) {
   color: #ffffff !important;
 }
-html.light :is(button[class*="bg-red-"], button[class*="from-red-"], .btn-red, .keep-white, [class*="bg-red-6"], [class*="bg-red-7"], [class*="bg-red-8"]) :is(span, p, h1, h2, h3, h4, svg, strong, em) {
+html.light :is(button.bg-red-600, button.bg-red-700, button.bg-red-800, button[class*="from-red-"], .btn-red, .keep-white, .bg-red-600, .bg-red-700, .bg-red-800) :is(span, p, h1, h2, h3, h4, svg, strong, em) {
   color: #ffffff !important;
 }
 
-/* Rule 2: All Headings in Light Mode become pure solid black */
-html.light h1:not(:is(button, [class*="bg-red-"], [class*="from-red-"], #ekg-monitor-container, .v32-sidebar, .keep-white) *),
-html.light h2:not(:is(button, [class*="bg-red-"], [class*="from-red-"], #ekg-monitor-container, .v32-sidebar, .keep-white) *),
-html.light h3:not(:is(button, [class*="bg-red-"], [class*="from-red-"], #ekg-monitor-container, .v32-sidebar, .keep-white) *),
-html.light h4:not(:is(button, [class*="bg-red-"], [class*="from-red-"], #ekg-monitor-container, .v32-sidebar, .keep-white) *),
-html.light h5:not(:is(button, [class*="bg-red-"], [class*="from-red-"], #ekg-monitor-container, .v32-sidebar, .keep-white) *),
-html.light h6:not(:is(button, [class*="bg-red-"], [class*="from-red-"], #ekg-monitor-container, .v32-sidebar, .keep-white) *) {
+/* Rule 2: All Headings in Light Mode become pure solid black (except dark headers/keep-white) */
+html.light h1:not(:is(button, [class*="bg-red-"], [class*="from-red-"], #ekg-monitor-container, .v32-sidebar, .keep-white, .nb-panel-header, .nb-black-strip) *),
+html.light h2:not(:is(button, [class*="bg-red-"], [class*="from-red-"], #ekg-monitor-container, .v32-sidebar, .keep-white, .nb-panel-header, .nb-black-strip) *),
+html.light h3:not(:is(button, [class*="bg-red-"], [class*="from-red-"], #ekg-monitor-container, .v32-sidebar, .keep-white, .nb-panel-header, .nb-black-strip) *),
+html.light h4:not(:is(button, [class*="bg-red-"], [class*="from-red-"], #ekg-monitor-container, .v32-sidebar, .keep-white, .nb-panel-header, .nb-black-strip) *),
+html.light h5:not(:is(button, [class*="bg-red-"], [class*="from-red-"], #ekg-monitor-container, .v32-sidebar, .keep-white, .nb-panel-header, .nb-black-strip) *),
+html.light h6:not(:is(button, [class*="bg-red-"], [class*="from-red-"], #ekg-monitor-container, .v32-sidebar, .keep-white, .nb-panel-header, .nb-black-strip) *) {
   color: #000000 !important;
 }
 
-/* Rule 3: All Paragraphs, Spans, Labels, Strong, and Text utility classes become solid black */
-html.light p:not(:is(button, [class*="bg-red-"], [class*="from-red-"], #ekg-monitor-container, .v32-sidebar, .keep-white) *),
-html.light label:not(:is(button, [class*="bg-red-"], [class*="from-red-"], #ekg-monitor-container, .v32-sidebar, .keep-white) *),
-html.light strong:not(:is(button, [class*="bg-red-"], [class*="from-red-"], #ekg-monitor-container, .v32-sidebar, .keep-white) *),
-html.light .text-white:not(:is(button, .btn, [class*="bg-red-"], [class*="from-red-"], #ekg-monitor-container, .v32-sidebar, .keep-white) *),
-html.light .text-zinc-100:not(:is(button, [class*="bg-red-"], [class*="from-red-"], #ekg-monitor-container, .v32-sidebar) *),
-html.light .text-zinc-200:not(:is(button, [class*="bg-red-"], [class*="from-red-"], #ekg-monitor-container, .v32-sidebar) *),
-html.light .text-zinc-300:not(:is(button, [class*="bg-red-"], [class*="from-red-"], #ekg-monitor-container, .v32-sidebar) *),
-html.light .text-zinc-400:not(:is(button, [class*="bg-red-"], [class*="from-red-"], #ekg-monitor-container, .v32-sidebar) *),
-html.light .text-zinc-500:not(:is(button, [class*="bg-red-"], [class*="from-red-"], #ekg-monitor-container, .v32-sidebar) *),
-html.light .text-zinc-600:not(:is(button, [class*="bg-red-"], [class*="from-red-"], #ekg-monitor-container, .v32-sidebar) *),
-html.light .text-slate-400:not(:is(button, [class*="bg-red-"], [class*="from-red-"], .v32-sidebar) *),
-html.light .text-slate-500:not(:is(button, [class*="bg-red-"], [class*="from-red-"], .v32-sidebar) *),
-html.light .text-slate-600:not(:is(button, [class*="bg-red-"], [class*="from-red-"], .v32-sidebar) *),
-html.light .text-slate-700:not(:is(button, [class*="bg-red-"], [class*="from-red-"], .v32-sidebar) *),
-html.light .text-slate-800:not(:is(button, [class*="bg-red-"], [class*="from-red-"], .v32-sidebar) *),
-html.light .text-slate-900:not(:is(button, [class*="bg-red-"], [class*="from-red-"], .v32-sidebar) *) {
+/* Rule 3: Paragraphs, Spans, Labels become solid black except inside black/red/yellow-active elements */
+html.light p:not(:is(button, [class*="bg-red-"], [class*="from-red-"], #ekg-monitor-container, .v32-sidebar, .keep-white, .nb-panel-header, .nb-black-strip, .nb-tag-black, .nb-black-highlight) *),
+html.light label:not(:is(button, [class*="bg-red-"], [class*="from-red-"], #ekg-monitor-container, .v32-sidebar, .keep-white, .nb-panel-header, .nb-black-strip) *),
+html.light strong:not(:is(button, [class*="bg-red-"], [class*="from-red-"], #ekg-monitor-container, .v32-sidebar, .keep-white, .nb-panel-header, .nb-black-strip, .nb-tag-black, .nb-black-highlight) *),
+html.light .text-white:not(:is(button, .btn, [class*="bg-red-"], [class*="from-red-"], #ekg-monitor-container, .v32-sidebar, .keep-white, .nb-panel-header, .nb-black-strip, .nb-tag-black, .nb-black-highlight) *),
+html.light .text-zinc-100:not(:is(button, [class*="bg-red-"], [class*="from-red-"], #ekg-monitor-container, .v32-sidebar, .nb-panel-header, .nb-black-strip) *),
+html.light .text-zinc-200:not(:is(button, [class*="bg-red-"], [class*="from-red-"], #ekg-monitor-container, .v32-sidebar, .nb-panel-header, .nb-black-strip) *),
+html.light .text-zinc-300:not(:is(button, [class*="bg-red-"], [class*="from-red-"], #ekg-monitor-container, .v32-sidebar, .nb-panel-header, .nb-black-strip) *),
+html.light .text-zinc-400:not(:is(button, [class*="bg-red-"], [class*="from-red-"], #ekg-monitor-container, .v32-sidebar, .nb-panel-header, .nb-black-strip) *),
+html.light .text-zinc-500:not(:is(button, [class*="bg-red-"], [class*="from-red-"], #ekg-monitor-container, .v32-sidebar, .nb-panel-header, .nb-black-strip) *),
+html.light .text-zinc-600:not(:is(button, [class*="bg-red-"], [class*="from-red-"], #ekg-monitor-container, .v32-sidebar, .nb-panel-header, .nb-black-strip) *),
+html.light .text-slate-400:not(:is(button, [class*="bg-red-"], [class*="from-red-"], .v32-sidebar, .nb-panel-header, .nb-black-strip) *),
+html.light .text-slate-500:not(:is(button, [class*="bg-red-"], [class*="from-red-"], .v32-sidebar, .nb-panel-header, .nb-black-strip) *),
+html.light .text-slate-600:not(:is(button, [class*="bg-red-"], [class*="from-red-"], .v32-sidebar, .nb-panel-header, .nb-black-strip) *),
+html.light .text-slate-700:not(:is(button, [class*="bg-red-"], [class*="from-red-"], .v32-sidebar, .nb-panel-header, .nb-black-strip) *),
+html.light .text-slate-800:not(:is(button, [class*="bg-red-"], [class*="from-red-"], .v32-sidebar, .nb-panel-header, .nb-black-strip) *),
+html.light .text-slate-900:not(:is(button, [class*="bg-red-"], [class*="from-red-"], .v32-sidebar, .nb-panel-header, .nb-black-strip) *) {
   color: #000000 !important;
 }
 
@@ -243,8 +398,8 @@ html.light table tr {
 }
 
 html.light table thead {
-  background: #f1f5f9 !important;
-  border-bottom: 2px solid #cbd5e1 !important;
+  background: #ffe135 !important;
+  border-bottom: 2.5px solid #000000 !important;
 }
 
 html.light table thead th,
@@ -252,44 +407,46 @@ html.light table thead th span,
 html.light table thead tr {
   color: #000000 !important;
   font-weight: 900 !important;
-  background-color: #f1f5f9 !important;
+  background-color: #ffe135 !important;
 }
 
 html.light table tbody tr:hover,
 html.light tr.hover\:bg-zinc-800\/60:hover,
 html.light tr.hover\:bg-zinc-800\/50:hover {
-  background-color: #f8fafc !important;
+  background-color: #fefce8 !important;
 }
 
 html.light td .bg-zinc-800 {
-  background-color: #f1f5f9 !important;
+  background-color: #f4f4f0 !important;
   color: #000000 !important;
   font-weight: 700 !important;
-  border: 1px solid #cbd5e1 !important;
+  border: 1.5px solid #000000 !important;
 }
 
-/* Rule 5: Form Controls (Input, Select, Textarea) */
+/* Rule 5: Form Controls (Neo-Brutalist crisp borders) */
 html.light input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
 html.light select,
 html.light textarea {
   background-color: #ffffff !important;
   color: #000000 !important;
   font-weight: 600 !important;
-  border-color: #cbd5e1 !important;
+  border-color: #000000 !important;
+  border-width: 2px !important;
+  border-radius: 4px !important;
 }
 
 html.light input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):focus,
 html.light select:focus,
 html.light textarea:focus {
-  border-color: #dc2626 !important;
-  box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.15) !important;
+  border-color: #000000 !important;
+  box-shadow: 3px 3px 0 #000000 !important;
   background-color: #ffffff !important;
   color: #000000 !important;
 }
 
 html.light input::placeholder,
 html.light textarea::placeholder {
-  color: #4b5563 !important; /* solid visible gray placeholder */
+  color: #52525b !important;
 }
 
 html.light select option {
@@ -297,14 +454,13 @@ html.light select option {
   color: #000000 !important;
 }
 
-/* Rule 6: Status Badges in Light Mode have bold black text for maximum readability */
-/* Emerald (Baik / Siap Pakai / Terkalibrasi) */
+/* Rule 6: Status Badges in Light Mode */
 html.light .bg-emerald-950,
 html.light .bg-emerald-950\/60,
 html.light .bg-emerald-950\/40,
 html.light .bg-emerald-950\/80 {
-  background-color: #d1fae5 !important;
-  border-color: #34d399 !important;
+  background-color: #4deeea !important;
+  border-color: #000000 !important;
   color: #000000 !important;
 }
 html.light .bg-emerald-950 * {
@@ -312,12 +468,11 @@ html.light .bg-emerald-950 * {
   font-weight: 800 !important;
 }
 
-/* Yellow / Amber (Rusak Ringan / Perlu Kalibrasi) */
 html.light .bg-yellow-950,
 html.light .bg-yellow-950\/60,
 html.light .bg-yellow-950\/40 {
-  background-color: #fef9c3 !important;
-  border-color: #facc15 !important;
+  background-color: #ffe135 !important;
+  border-color: #000000 !important;
   color: #000000 !important;
 }
 html.light .bg-yellow-950 * {
@@ -329,8 +484,8 @@ html.light .bg-amber-950,
 html.light .bg-amber-950\/60,
 html.light .bg-amber-950\/50,
 html.light .bg-amber-950\/40 {
-  background-color: #fef3c7 !important;
-  border-color: #fbbf24 !important;
+  background-color: #ffe135 !important;
+  border-color: #000000 !important;
   color: #000000 !important;
 }
 html.light .bg-amber-950 * {
@@ -338,12 +493,11 @@ html.light .bg-amber-950 * {
   font-weight: 800 !important;
 }
 
-/* Orange (Rusak Sedang) */
 html.light .bg-orange-950,
 html.light .bg-orange-950\/60,
 html.light .bg-orange-950\/40 {
   background-color: #ffedd5 !important;
-  border-color: #fb923c !important;
+  border-color: #000000 !important;
   color: #000000 !important;
 }
 html.light .bg-orange-950 * {
@@ -351,14 +505,13 @@ html.light .bg-orange-950 * {
   font-weight: 800 !important;
 }
 
-/* Red (Rusak Berat / Penarikan Alat / Warning) */
 html.light .bg-red-950:not([class*="from-red-"]):not(button[class*="bg-red-"]):not(#ekg-monitor-container *),
 html.light .bg-red-950\/60,
 html.light .bg-red-950\/40,
 html.light .bg-red-950\/30,
 html.light .bg-red-950\/20 {
-  background-color: #ffe4e6 !important;
-  border-color: #f87171 !important;
+  background-color: #ffd6e7 !important;
+  border-color: #000000 !important;
   color: #000000 !important;
 }
 html.light .bg-red-950:not([class*="from-red-"]):not(button[class*="bg-red-"]):not(#ekg-monitor-container *) * {
@@ -366,13 +519,12 @@ html.light .bg-red-950:not([class*="from-red-"]):not(button[class*="bg-red-"]):n
   font-weight: 800 !important;
 }
 
-/* Cyan (Terkalibrasi / Valid) */
 html.light .bg-cyan-950:not(#ekg-monitor-container *),
 html.light .bg-cyan-950\/60,
 html.light .bg-cyan-950\/50,
 html.light .bg-cyan-950\/40 {
-  background-color: #cffafe !important;
-  border-color: #22d3ee !important;
+  background-color: #4deeea !important;
+  border-color: #000000 !important;
   color: #000000 !important;
 }
 html.light .bg-cyan-950:not(#ekg-monitor-container *) * {
@@ -380,12 +532,11 @@ html.light .bg-cyan-950:not(#ekg-monitor-container *) * {
   font-weight: 800 !important;
 }
 
-/* Blue (Info / Petugas Ruangan) */
 html.light .bg-blue-950,
 html.light .bg-blue-950\/60,
 html.light .bg-blue-950\/40 {
   background-color: #dbeafe !important;
-  border-color: #60a5fa !important;
+  border-color: #000000 !important;
   color: #000000 !important;
 }
 html.light .bg-blue-950 * {
@@ -393,12 +544,11 @@ html.light .bg-blue-950 * {
   font-weight: 800 !important;
 }
 
-/* Purple (Rekomendasi Vendor) */
 html.light .bg-purple-950,
 html.light .bg-purple-950\/60,
 html.light .bg-purple-950\/40 {
-  background-color: #f3e8ff !important;
-  border-color: #c084fc !important;
+  background-color: #e9d5ff !important;
+  border-color: #000000 !important;
   color: #000000 !important;
 }
 html.light .bg-purple-950 * {
@@ -411,10 +561,12 @@ html.light button.bg-zinc-800,
 html.light button.bg-zinc-800\/90,
 html.light button.bg-zinc-800\/80,
 html.light button.bg-zinc-800\/60 {
-  background-color: #f1f5f9 !important;
+  background-color: #ffffff !important;
   color: #000000 !important;
-  font-weight: 700 !important;
-  border-color: #cbd5e1 !important;
+  font-weight: 800 !important;
+  border: 2px solid #000000 !important;
+  box-shadow: 2px 2px 0 #000000 !important;
+  border-radius: 4px !important;
 }
 html.light button.bg-zinc-800 * {
   color: #000000 !important;
@@ -422,37 +574,63 @@ html.light button.bg-zinc-800 * {
 
 html.light button.bg-zinc-800:hover,
 html.light button.bg-zinc-800\/90:hover {
-  background-color: #e2e8f0 !important;
+  background-color: #ffe135 !important;
   color: #000000 !important;
 }
 
 html.light button.bg-red-950\/40,
 html.light button.bg-red-950\/60 {
-  background-color: #ffe4e6 !important;
-  color: #9f1239 !important;
-  border-color: #fecdd3 !important;
+  background-color: #ff5ca8 !important;
+  color: #000000 !important;
+  border: 2px solid #000000 !important;
+  box-shadow: 2px 2px 0 #000000 !important;
 }
 html.light button.bg-red-950\/40 *,
 html.light button.bg-red-950\/60 * {
-  color: #9f1239 !important;
+  color: #000000 !important;
 }
 
-/* --------------------------------------------------------------------------
-   V32 Accent Buttons in Light Mode Keep White Text
-   -------------------------------------------------------------------------- */
+/* Accent Buttons across all views styled in Neo-Brutalist Black + Hard Shadow */
+.v32-accent-btn,
+html.light .v32-accent-btn {
+  background: #0a0a0a !important;
+  color: #ffffff !important;
+  border: 2px solid #000000 !important;
+  border-radius: 4px !important;
+  box-shadow: 3px 3px 0 #000000 !important;
+}
+
+html.dark .v32-accent-btn {
+  background: #ffe135 !important;
+  color: #000000 !important;
+  border: 2px solid #000000 !important;
+  box-shadow: 3px 3px 0 #000000 !important;
+}
+
+.v32-accent-btn:hover,
+html.light .v32-accent-btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 #000000 !important;
+}
+
 html.light .v32-accent-btn,
 html.light .v32-accent-btn * {
   color: #ffffff !important;
 }
 
-/* --------------------------------------------------------------------------
-   EKG Monitor Outer Frame in Light Mode (Keep internal display dark & glowing)
-   -------------------------------------------------------------------------- */
+html.dark .v32-accent-btn,
+html.dark .v32-accent-btn * {
+  color: #000000 !important;
+}
+
+/* ==========================================================================
+   EKG MONITOR OUTER FRAME IN LIGHT MODE
+   ========================================================================== */
 html.light #ekg-monitor-container {
   background-color: #09090b !important;
-  border-color: #cbd5e1 !important;
+  border: 2.5px solid #000000 !important;
   color: #ffffff !important;
-  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05) !important;
+  box-shadow: 4px 4px 0 #000000 !important;
 }
 
 html.light #ekg-monitor-container :is(h1, h2, h3, h4, p, span, div, strong) {
@@ -470,22 +648,23 @@ html.light #ekg-monitor-container .text-red-500 {
   color: #ef4444 !important;
 }
 html.light #ekg-monitor-container .text-cyan-400 {
-  color: #22d3ee !important;
+  color: #4deeea !important;
 }
 html.light #ekg-monitor-container .text-emerald-400 {
-  color: #34d399 !important;
+  color: #4ade80 !important;
 }
 
-/* --------------------------------------------------------------------------
-   Modals, Popups & Dropdowns in Light Mode
-   -------------------------------------------------------------------------- */
+/* ==========================================================================
+   MODALS, POPUPS & DROPDOWNS IN LIGHT MODE
+   ========================================================================== */
 html.light [id*="modal-content"],
 html.light [id*="dropdown-menu"],
 html.light [id*="dropdown-popup"] {
   background-color: #ffffff !important;
   color: #000000 !important;
-  border-color: #e2e8f0 !important;
-  box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1) !important;
+  border: 2.5px solid #000000 !important;
+  border-radius: 4px !important;
+  box-shadow: 7px 7px 0 #000000 !important;
 }
 
 html.light [id*="modal-content"] :is(p, span, label, strong, h1, h2, h3, h4, td, th),
@@ -496,64 +675,67 @@ html.light [id*="dropdown-popup"] :is(p, span, label, strong, h1, h2, h3, h4) {
 
 /* Modal Headers */
 html.light [id*="modal-"] .bg-gradient-to-r.from-red-950 {
-  background: linear-gradient(135deg, #b91c1c 0%, #dc2626 100%) !important;
+  background: #0a0a0a !important;
   color: #ffffff !important;
+  border-bottom: 2.5px solid #000000 !important;
 }
 html.light [id*="modal-"] .bg-gradient-to-r.from-red-950 * {
   color: #ffffff !important;
 }
 html.light [id*="modal-"] .bg-gradient-to-r.from-red-950 .text-zinc-400 {
-  color: #fecdd3 !important;
+  color: #ffe135 !important;
 }
 
 /* Modal Tab Bar */
 html.light [id*="modal-"] .bg-zinc-950\/60 {
-  background-color: #f8fafc !important;
-  border-color: #e2e8f0 !important;
+  background-color: #fbfbf8 !important;
+  border-color: #000000 !important;
   color: #000000 !important;
 }
 
 /* Code & Pre Blocks */
 html.light pre,
 html.light code {
-  background-color: #f1f5f9 !important;
+  background-color: #f4f4f0 !important;
   color: #000000 !important;
-  border-color: #cbd5e1 !important;
+  border-color: #000000 !important;
 }
 
-/* --------------------------------------------------------------------------
-   Recharts Tooltip in Light Mode
-   -------------------------------------------------------------------------- */
+/* ==========================================================================
+   RECHARTS TOOLTIP IN LIGHT MODE
+   ========================================================================== */
 html.light .recharts-default-tooltip {
   background-color: #ffffff !important;
-  border: 1px solid #cbd5e1 !important;
+  border: 2px solid #000000 !important;
+  border-radius: 4px !important;
   color: #000000 !important;
-  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1) !important;
+  box-shadow: 4px 4px 0 #000000 !important;
 }
 
-/* --------------------------------------------------------------------------
-   Toast Notifications in Light Mode
-   -------------------------------------------------------------------------- */
+/* ==========================================================================
+   TOAST NOTIFICATIONS IN LIGHT MODE
+   ========================================================================== */
 html.light #apk-notification-container > div {
   background-color: #ffffff !important;
   color: #000000 !important;
-  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15) !important;
+  border: 2.5px solid #000000 !important;
+  border-radius: 4px !important;
+  box-shadow: 5px 5px 0 #000000 !important;
 }
-html.light #apk-notification-container h4 {
-  color: #000000 !important;
-}
+html.light #apk-notification-container h4,
 html.light #apk-notification-container p {
   color: #000000 !important;
 }
 
-/* --------------------------------------------------------------------------
-   Detail Perbaikan & Comment Thread Modal in Light Mode
-   -------------------------------------------------------------------------- */
+/* ==========================================================================
+   DETAIL PERBAIKAN & COMMENT THREAD MODAL IN LIGHT MODE
+   ========================================================================== */
 html.light #modal-detail-perbaikan > div {
   background-color: #ffffff !important;
   color: #000000 !important;
-  border-color: #cbd5e1 !important;
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25) !important;
+  border: 2.5px solid #000000 !important;
+  border-radius: 4px !important;
+  box-shadow: 8px 8px 0 #000000 !important;
 }
 
 html.light #modal-detail-perbaikan :is(h1, h2, h3, h4, p, span, strong, label):not([class*="from-red-"]):not([class*="bg-red-"]):not(button.bg-red-700 *):not(button.from-red-600 *):not(.rounded-tr-none *) {
@@ -567,20 +749,20 @@ html.light #modal-detail-perbaikan .rounded-tr-none * {
 
 html.light #modal-detail-perbaikan .bg-zinc-950\/40,
 html.light #modal-detail-perbaikan .bg-zinc-900\/30 {
-  background-color: #f8fafc !important;
+  background-color: #fbfbf8 !important;
 }
 
 html.light #modal-detail-perbaikan .bg-zinc-900\/90,
 html.light #modal-detail-perbaikan .bg-zinc-900 {
   background-color: #ffffff !important;
-  border-color: #e2e8f0 !important;
+  border-color: #000000 !important;
   color: #000000 !important;
 }
 
 html.light #modal-detail-perbaikan .bg-zinc-850,
 html.light #modal-detail-perbaikan .bg-zinc-800\/90 {
-  background-color: #f1f5f9 !important;
-  border-color: #cbd5e1 !important;
+  background-color: #f4f4f0 !important;
+  border-color: #000000 !important;
   color: #000000 !important;
 }
 
@@ -592,18 +774,18 @@ html.light #modal-detail-perbaikan .bg-zinc-800\/90 p {
 html.light #modal-detail-perbaikan .bg-zinc-950\/70,
 html.light #modal-detail-perbaikan .bg-zinc-950 {
   background-color: #ffffff !important;
-  border-color: #e2e8f0 !important;
+  border-color: #000000 !important;
 }
 
 html.light #modal-detail-perbaikan textarea {
   background-color: #ffffff !important;
   color: #000000 !important;
-  border-color: #cbd5e1 !important;
+  border-color: #000000 !important;
 }
 
-/* --------------------------------------------------------------------------
-   Smooth Transition Between Themes
-   -------------------------------------------------------------------------- */
+/* ==========================================================================
+   SMOOTH TRANSITION BETWEEN THEMES
+   ========================================================================== */
 #sim-alkes-app,
 header,
 main,
@@ -616,7 +798,7 @@ textarea {
 }
 
 /* ==========================================================================
-   INVENTARIS LIVE CARD ANIMATIONS & BLUE STATUS BADGE
+   INVENTARIS LIVE CARD ANIMATIONS & NEO-BRUTALIST ROOM BADGE
    ========================================================================== */
 @keyframes inventarisFadeSlideUp {
   0% {
@@ -631,33 +813,33 @@ textarea {
 
 @keyframes inventarisBlueGlow {
   0%, 100% {
-    box-shadow: 0 2px 10px -2px rgba(37, 99, 235, 0.45), 0 0 0 0 rgba(59, 130, 246, 0.35);
+    box-shadow: 2px 2px 0 #000000;
   }
   50% {
-    box-shadow: 0 4px 16px -2px rgba(37, 99, 235, 0.65), 0 0 0 4px rgba(59, 130, 246, 0.08);
+    box-shadow: 3px 3px 0 #000000;
   }
 }
 
 @keyframes inventarisSavePulse {
   0% {
-    box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.65);
+    box-shadow: 0 0 0 0 rgba(255, 225, 53, 0.85);
   }
   70% {
-    box-shadow: 0 0 0 12px rgba(59, 130, 246, 0);
+    box-shadow: 0 0 0 10px rgba(255, 225, 53, 0);
   }
   100% {
-    box-shadow: 0 0 0 0 rgba(59, 130, 246, 0);
+    box-shadow: 0 0 0 0 rgba(255, 225, 53, 0);
   }
 }
 
 .inventaris-card-live {
   animation: inventarisFadeSlideUp 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
-  transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1), border-color 240ms ease, box-shadow 240ms ease, background-color 240ms ease;
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
 }
 
 .inventaris-card-live:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 26px -10px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(59, 130, 246, 0.22);
+  transform: translate(-1.5px, -1.5px);
+  box-shadow: 6px 6px 0 #000000;
 }
 
 .inventaris-card-saved-highlight {
@@ -665,20 +847,21 @@ textarea {
 }
 
 .inventaris-badge-blue-live {
-  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 55%, #0284c7 100%) !important;
-  color: #ffffff !important;
-  border-color: rgba(96, 165, 250, 0.8) !important;
-  animation: inventarisBlueGlow 2.6s ease-in-out infinite;
+  background: #4deeea !important;
+  color: #000000 !important;
+  border-color: #000000 !important;
+  box-shadow: 2px 2px 0 #000000;
 }
 
 .inventaris-badge-blue-live * {
-  color: #ffffff !important;
+  color: #000000 !important;
 }
 
 .inventaris-room-badge,
 html.light .inventaris-room-badge {
   color: #ffffff !important;
-  box-shadow: 0 3px 12px -3px rgba(15, 23, 42, 0.45);
+  border-color: #000000 !important;
+  box-shadow: 2px 2px 0 #000000;
 }
 
 .inventaris-room-badge *,
@@ -687,69 +870,66 @@ html.light .inventaris-room-badge * {
 }
 
 .inventaris-badge-orange-live {
-  background: linear-gradient(135deg, #f97316 0%, #ea580c 60%, #d97706 100%) !important;
-  color: #ffffff !important;
-  border-color: rgba(251, 146, 60, 0.85) !important;
-  box-shadow: 0 3px 12px -3px rgba(234, 88, 12, 0.55);
+  background: #ffe135 !important;
+  color: #000000 !important;
+  border-color: #000000 !important;
+  box-shadow: 2px 2px 0 #000000;
 }
 
 .inventaris-badge-orange-live * {
-  color: #ffffff !important;
+  color: #000000 !important;
 }
 
 html.light #inventaris-view-container .inventaris-card-live {
   background-color: #ffffff !important;
-  border-color: #e2e8f0 !important;
-  box-shadow: 0 2px 10px -2px rgba(15, 23, 42, 0.06);
+  border: 2.5px solid #000000 !important;
+  border-radius: 4px !important;
+  box-shadow: 4px 4px 0 #000000;
 }
 
 html.light #inventaris-view-container .inventaris-card-live:hover {
-  border-color: #93c5fd !important;
-  box-shadow: 0 12px 24px -8px rgba(37, 99, 235, 0.16), 0 4px 10px -4px rgba(15, 23, 42, 0.06) !important;
+  border-color: #000000 !important;
+  box-shadow: 6px 6px 0 #000000 !important;
 }
 
 html.light #inventaris-view-container .bg-zinc-900\/70 {
-  background-color: #f8fafc !important;
-  border-color: #e2e8f0 !important;
+  background-color: #fbfbf8 !important;
+  border-color: #000000 !important;
 }
 
 /* ==========================================================================
-   DASHBOARD ROOM DISTRIBUTION: ANIMASI REDUP TERANG (NAMA RUANGAN & JUMLAH)
+   DASHBOARD ROOM DISTRIBUTION: ANIMASI REDUP TERANG
    ========================================================================== */
 @keyframes roomDimBrightGlow {
   0%, 100% {
-    opacity: 0.42;
-    filter: brightness(0.75);
+    opacity: 0.72;
+    filter: brightness(0.9);
   }
   50% {
     opacity: 1;
-    filter: brightness(1.28) drop-shadow(0 0 7px rgba(251, 146, 60, 0.75));
+    filter: brightness(1.15);
   }
 }
 
 @keyframes roomDimBrightGlowLight {
   0%, 100% {
-    opacity: 0.45;
-    filter: brightness(0.92);
+    opacity: 0.85;
   }
   50% {
     opacity: 1;
-    filter: brightness(1.06) drop-shadow(0 0 5px rgba(234, 88, 12, 0.45));
   }
 }
 
 @keyframes roomChipDimBright {
   0%, 100% {
-    opacity: 0.56;
-    filter: brightness(0.8);
-    transform: translateY(0) scale(0.99);
-    box-shadow: 0 2px 6px -2px rgba(0, 0, 0, 0.35);
+    opacity: 0.92;
+    transform: translateY(0);
+    box-shadow: 2px 2px 0 #000000;
   }
   50% {
     opacity: 1;
-    filter: brightness(1.18);
-    transform: translateY(-1px) scale(1.015);
-    box-shadow: 0 6px 18px -4px rgba(249, 115, 22, 0.52);
+    transform: translateY(-1px);
+    box-shadow: 3px 3px 0 #000000;
   }
 }
 
@@ -763,14 +943,14 @@ html.light .room-dim-bright-svg {
 
 .room-chip-dim-bright {
   animation: roomChipDimBright 2.6s ease-in-out infinite;
-  transition: transform 200ms ease, filter 200ms ease, opacity 200ms ease;
+  transition: transform 150ms ease, box-shadow 150ms ease;
 }
 
 .room-chip-dim-bright:hover {
   animation-play-state: paused;
   opacity: 1 !important;
-  filter: brightness(1.15) !important;
-  transform: translateY(-2px) scale(1.03);
+  transform: translate(-1.5px, -1.5px);
+  box-shadow: 4px 4px 0 #000000 !important;
 }
 
 .room-name-dim-bright,
@@ -803,10 +983,33 @@ html.light .room-count-dim-bright {
     max-width: 95vw !important;
     margin: 0 auto !important;
     box-shadow: none !important;
-    border: 2.5px solid #881337 !important;
+    border: 2.5px solid #000000 !important;
     background-color: #ffffff !important;
     color: #000000 !important;
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
+  }
+}
+
+/* ==========================================================================
+   TYPEWRITER CURSOR BLINK ANIMATION
+   ========================================================================== */
+@keyframes typewriterCursorBlink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+.typewriter-cursor {
+  animation: typewriterCursorBlink 0.9s steps(2, start) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .typewriter-cursor {
+    animation: none;
+    opacity: 0;
   }
 }
